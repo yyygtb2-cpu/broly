@@ -1,3 +1,19 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Broly</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #09090b; color: #fff; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; padding: 16px; }
+    .card { width: 100%; max-width: 400px; background: #18181b; padding: 24px; border-radius: 12px; }
+    input, button { width: 100%; padding: 12px; margin-top: 10px; border-radius: 8px; border: 1px solid #27272a; box-sizing: border-box; font-size: 15px; }
+    input { background: #101217; color: #fff; }
+    button { background: #f97316; color: #fff; border: none; font-weight: bold; cursor: pointer; }
+    .secondary { background: #27272a; }
+    .msg { margin-top: 12px; font-size: 14px; word-break: break-word; }
+  </style>
+</head>
 <body>
   <div class="card">
     <h2>Broly</h2>
@@ -17,10 +33,10 @@
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
     const firebaseConfig = {
-      apiKey: "ضع_API_KEY_الخاص_بمشروع_broly-6bf42",
+      apiKey: "AIzaSyC0MIX9UWRhkrb_1W1zahu2I-RdiuRiD6E",
       authDomain: "broly-6bf42.firebaseapp.com",
       projectId: "broly-6bf42",
-      appId: "ضع_APP_ID_الخاص_بمشروع_broly-6bf42"
+      appId: "1:754982517566:web:475bcaed291064d95d4a6f"
     };
 
     const app = initializeApp(firebaseConfig);
@@ -36,5 +52,26 @@
     }
 
     document.getElementById("loginBtn").addEventListener("click", async () => {
-      try
-        
+      try {
+        const email = emailEl.value.trim();
+        const password = passEl.value;
+        await signInWithEmailAndPassword(auth, email, password);
+        showMsg("تم تسجيل الدخول بنجاح");
+      } catch (err) {
+        showMsg(`${err.code}: ${err.message}`, true);
+      }
+    });
+
+    document.getElementById("signupBtn").addEventListener("click", async () => {
+      try {
+        const email = emailEl.value.trim();
+        const password = passEl.value;
+        await createUserWithEmailAndPassword(auth, email, password);
+        showMsg("تم إنشاء الحساب بنجاح");
+      } catch (err) {
+        showMsg(`${err.code}: ${err.message}`, true);
+      }
+    });
+  </script>
+</body>
+</html>

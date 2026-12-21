@@ -1,23 +1,65 @@
-  <script type="module">
-    try {
-      const [{ initializeApp }, authMod] = await Promise.all([
-        import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"),
-        import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js")
-      ]);
-      const app = initializeApp({
-        apiKey: "AIzaSyC0MIX9UWRhkrb_1W1zahu2I-RdiuRiD6E",
-        authDomain: "broly-6bf42.firebaseapp.com",
-        projectId: "broly-6bf42",
-        appId: "1:754982517566:web:475bcaed291064d95d4a6f"
-      });
-      fbInstance = authMod.getAuth(app);
-      fbAuth = authMod;
-      setMsg("Firebase متصل وجاهز");
-      authMod.onAuthStateChanged(fbInstance, (u) => {
-        if (u) showApp(u.email || "عضو");
-      });
-    } catch (e) {
-      setMsg("وضع الأعضاء السريع جاهز (" + (e?.code || e?.message || "offline") + ")", true);
-    }
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>برولي التواصل</title>
+  <style>
+    body{margin:0;background:#000;color:#fff;font-family:system-ui,sans-serif;padding:16px}
+    .box{max-width:420px;margin:40px auto;background:#121216;border:1px solid #2a2a32;border-radius:14px;padding:20px;text-align:center}
+    h1{color:#e50914;margin:0 0 12px}
+    button{width:100%;padding:12px;margin-top:10px;border:0;border-radius:10px;background:#e50914;color:#fff;font-weight:700;font-size:15px}
+    .sec{background:#22222a}
+    .hidden{display:none}
+    .card{background:#18181f;border:1px solid #2a2a32;border-radius:10px;padding:12px;margin-top:12px;text-align:right}
+    .nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:14px}
+    .nav button{margin:0;padding:10px 4px;font-size:12px;background:#22222a}
+  </style>
+</head>
+<body>
+  <div id="loginScreen" class="box">
+    <h1>برولي التواصل</h1>
+    <p id="status">اختبار نهائي — لو الزرار مشتغلش يبقى المشكلة في النشر/الكاش</p>
+    <button id="enterBtn" type="button">دخول فوري للأعضاء</button>
+  </div>
+
+  <div id="appScreen" class="box hidden" style="max-width:540px">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <strong style="color:#e50914">برولي التواصل</strong>
+      <button id="outBtn" class="sec" type="button" style="width:auto;padding:6px 12px;margin:0">خروج</button>
+    </div>
+
+    <div class="nav">
+      <button data-t="fb" type="button">فيسبوك</button>
+      <button data-t="tt" type="button">تيك توك</button>
+      <button data-t="wa" type="button">واتساب</button>
+      <button data-t="ms" type="button">ماسنجر</button>
+    </div>
+
+    <div id="p-fb" class="card">منشورات وحالات شغالة.</div>
+    <div id="p-tt" class="card hidden">ريلز وفيديوهات جاهزة.</div>
+    <div id="p-wa" class="card hidden">دردشات واتساب جاهزة.</div>
+    <div id="p-ms" class="card hidden">ماسنجر والمجموعات جاهزة.</div>
+  </div>
+
+  <script>
+    document.getElementById("status").textContent = "JS شغال — اضغط دخول فوري للأعضاء";
+    document.getElementById("enterBtn").onclick = function () {
+      document.getElementById("loginScreen").classList.add("hidden");
+      document.getElementById("appScreen").classList.remove("hidden");
+    };
+    document.getElementById("outBtn").onclick = function () {
+      document.getElementById("appScreen").classList.add("hidden");
+      document.getElementById("loginScreen").classList.remove("hidden");
+    };
+    document.querySelectorAll("[data-t]").forEach(function (b) {
+      b.onclick = function () {
+        ["fb", "tt", "wa", "ms"].forEach(function (k) {
+          document.getElementById("p-" + k).classList.add("hidden");
+        });
+        document.getElementById("p-" + b.dataset.t).classList.remove("hidden");
+      };
+    });
   </script>
-  
+</body>
+</html>

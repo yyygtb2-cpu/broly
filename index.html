@@ -224,5 +224,29 @@
       sr.querySelectorAll("[data-s]").forEach(el=>el.onclick=()=>{const[a,...r]=el.dataset.s.split("::");toast(`${a}:\n\n${r.join("::")}`);});
 
       const list=activeFilter==="الكل"?posts:posts.filter(p=>p.category===activeFilter);
-      document.getElementById("feedList").innerHTML=list.map(p=>`<div class="card"><div class="user-row"><div class="avatar">${esc(p.author.charAt(0))}</div><div><div style="font-weight:700;font-size:14px">${esc(p.author)}</div><div style="font-size:11px;color:var(--muted)">${esc(p.category)}</div></div></div><div class="post-text">${esc(p.text)}</div><div class="actions"><button class="act ${p.liked?"liked":""
-    
+      document.getElementById("feedList").innerHTML=list.map(p=>`<div class="card"><div class="user-row"><div class="avatar">${esc(p.author.charAt(0))}</div><div><div style="font-weight:700;font-size:14px">${esc(p.author)}</div><div style="font-size:11px;color:var(--muted)">${esc(p.category)}</div></div></div><div class="post-text">${esc(p.text)}</div><div class="actions"><button class="act ${p.liked?"liked":""}" data-l="${p.id}">إعجاب (${p.likes})</button><button class="act" data-t="${p.id}">تعليقات (${p.comments.length})</button></div><div class="hidden" id="cb-${p.id}">${p.comments.map(c=>`<div class="comment"><strong>${esc(c.author)}:</strong>${esc(c.text)}</div>`).join("")}<div class="inline"><input id="ci-${p.id}" placeholder="اكتب تعليقاً..."/><button data-cs="${p.id}">إرسال</button></div></div></div>`).join("")||`<div class="card" style="text-align:center;color:var(--muted)">لا توجد منشورات.</div>`;
+      document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{const p=posts.find(x=>x.id===+b.dataset.l);if(!p)return;p.liked=!p.liked;p.likes+=p.liked?1:-1;saveAll();renderAll();});
+      document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>document.getElementById("cb-"+b.dataset.t).classList.toggle("hidden"));
+      document.querySelectorAll("[data-cs]").forEach(b=>b.onclick=()=>{const id=+b.dataset.cs,inp=document.getElementById("ci-"+id);if(!inp.value.trim())return;posts.find(x=>x.id===id).comments.push({author:currentUser,text:inp.value.trim()});inp.value="";saveAll();renderAll();document.getElementById("cb-"+id).classList.remove("hidden");});
+
+      document.getElementById("reelsList").innerHTML=reels.map(r=>`
+        <div class="reel">
+          <div style="font-size:12px;color:var(--muted)">${esc(r.author)}</div>
+          <div class="reel-txt">${esc(r.text || "مقطع فيديو")}</div>
+          ${renderReelMedia(r)}
+          <div class="reel-foot">
+            <button class="pill ${r.liked?"":"out"}" data-rl="${r.id}">❤️ ${r.likes}</button>
+            <button class="pill out" data-rdel="${r.id}">حذف</button>
+          </div>
+        </div>
+      `).join("");
+      document.querySelectorAll("[data-rl]").forEach(b=>b.onclick=()=>{const r=reels.find(x=>x.id===+b.dataset.rl);if(!r)return;r.liked=!r.liked;r.likes+=r.liked?1:-1;saveAll();renderAll();});
+      document.querySelectorAll("[data-rdel]").forEach(b=>b.onclick=()=>{reels=reels.filter(x=>x.id!==+b.dataset.rdel);saveAll();renderAll();});
+
+      document.getElementById("chatsList").innerHTML=chats.map(c=>`<div class="list-row" style="cursor:pointer" data-oc="${c.id}"><div style="display:flex;gap:10px;align-items:center"><div class="avatar">${esc(c.name.charAt(0))}<span class="dot ${c.online?"on":""}"></span></div><div><div style="font-weight:700;font-size:14px">${esc(c.name)}</div><div style="font-size:12px;color:var(--muted)">${esc(c.messages[c.messages.length-1]?.text||"ابدأ المحادثة")}</div></div></div><span style="color:var(--red);font-weight:700;font-size:12px">فتح</span></div>`).join("");
+      document.querySelectorAll("[data-oc]").forEach(el=>el.onclick=()=>openChat(+el.dataset.oc));
+
+      document.getElementById("onlineRow").innerHTML=members.filter(m=>m.online).map(m=>`<div class="story"><div class="ring">${esc(m.name.charAt(0))}</div><span>${esc(m.name)}</span></div>`).join("")||`<span style="color:var(--muted);font-size:13px">لا يوجد متصلون</span>`;
+      document.getElementById("groupsList").innerHTML=groups.map(g=>`<div class="list-row"><strong>${esc(g.name)}</strong><button class="pill ${g.joined?"out":""}" data-g="${g.id}">${g.joined?"مغادرة":"انضمام"}</button></div>`).join("");
+      document.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{const g=groups.find(x=>x.id===+b.dataset.g);if(!g)return;g.joined=!g.
+      

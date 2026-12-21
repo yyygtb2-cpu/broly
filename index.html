@@ -3,337 +3,289 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#e50914" />
-  <title>برولي — فيسبوك</title>
+  <title>برولي — تحكم كامل</title>
   <style>
-    :root{--bg:#000;--card:#121216;--card2:#1a1a20;--border:#26262e;--red:#e50914;--text:#fff;--muted:#9ca3af;--green:#22c55e}
+    :root{--bg:#000;--card:#121216;--card2:#1b1b22;--border:#2b2b35;--red:#e50914;--text:#fff;--muted:#9ca3af;--green:#22c55e}
     *{box-sizing:border-box;margin:0;padding:0}
-    body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+    body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding:14px}
     .hidden{display:none!important}
-
-    /* شاشة الدخول بالبريد الإلكتروني */
-    .center{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}
-    .box{width:100%;max-width:390px;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;text-align:center}
-    .brand{font-size:26px;font-weight:900;color:var(--red);margin-bottom:6px}
-    .sub{color:var(--muted);font-size:13px;margin-bottom:14px}
-    input,textarea,select{width:100%;padding:12px;margin-top:9px;border-radius:10px;border:1px solid var(--border);background:#09090b;color:var(--text);font-size:14px;font-family:inherit;outline:none}
-    input:focus,textarea:focus,select:focus{border-color:var(--red)}
-    button{font-family:inherit;cursor:pointer;border:none}
-    .btn{width:100%;padding:12px;margin-top:10px;border-radius:10px;background:var(--red);color:#fff;font-weight:700;font-size:14px}
-    .sec{background:var(--card2);border:1px solid var(--border)}
-    #authMsg{margin-top:12px;font-size:12.5px;color:#4ade80;min-height:20px;word-break:break-word}
-
-    /* صفحة فيسبوك */
-    .app{max-width:540px;margin:0 auto;min-height:100vh;padding-bottom:32px;border-left:1px solid var(--border);border-right:1px solid var(--border)}
-    header{position:sticky;top:0;background:#0d0d10;border-bottom:1px solid var(--border);padding:12px 14px;display:flex;justify-content:space-between;align-items:center;z-index:20}
-    .logout{padding:6px 12px;border-radius:8px;background:var(--card2);color:#fff;border:1px solid var(--border);font-size:12px;font-weight:700}
-    .section{padding:12px 14px}
-    .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:12px}
-
-    /* الحالات */
-    .row{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
-    .row::-webkit-scrollbar{display:none}
-    .story{min-width:66px;text-align:center;cursor:pointer;flex-shrink:0}
-    .ring{width:54px;height:54px;margin:0 auto 5px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;font-weight:800}
-    .story span{font-size:11px;color:var(--muted);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-
-    /* المنشورات */
-    .user-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
-    .user-info{display:flex;align-items:center;gap:10px}
-    .avatar{width:38px;height:38px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0}
-    .badge{font-size:11px;padding:2px 8px;border-radius:999px;background:var(--card2);color:var(--muted)}
-    .post-text{font-size:15px;line-height:1.65;margin:8px 0;white-space:pre-wrap}
-    .quote-box{background:linear-gradient(135deg,#2b060a,#121216);border-right:4px solid var(--red);border-radius:10px;padding:18px 14px;margin:8px 0;font-size:17px;font-weight:700;text-align:center;line-height:1.6}
-    .post-img{width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:8px 0;background:#000}
-    .media-vid{width:100%;max-height:380px;border-radius:10px;background:#000;margin:8px 0;object-fit:cover}
-    .media-frame{width:100%;aspect-ratio:9/14;max-height:380px;border:none;border-radius:10px;background:#000;margin:8px 0}
-    .file-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
-    .file-lbl{display:block;text-align:center;padding:9px 8px;background:var(--card2);border:1px dashed var(--border);border-radius:10px;font-size:12px;color:var(--muted);cursor:pointer}
-    .file-lbl input{display:none}
-    .inline{display:flex;gap:8px;margin-top:8px}
-    .inline input,.inline select{margin-top:0;flex:1;padding:9px 11px}
-    .inline button{padding:0 16px;border-radius:10px;background:var(--red);color:#fff;font-weight:700}
-    .chip{padding:6px 13px;border-radius:999px;background:var(--card2);color:var(--muted);border:1px solid var(--border);font-size:12px;font-weight:700;white-space:nowrap}
-    .chip.active{background:var(--red);color:#fff;border-color:var(--red)}
-    .actions{display:flex;gap:8px;border-top:1px solid var(--border);padding-top:8px;margin-top:6px}
-    .act{flex:1;padding:7px;border-radius:8px;background:transparent;color:var(--muted);font-size:13px;font-weight:700}
-    .act.liked{color:var(--red)}
-    .pill{padding:5px 10px;border-radius:8px;background:var(--card2);color:#fff;border:1px solid var(--border);font-size:12px;font-weight:700}
-    .comment{background:var(--card2);padding:7px 10px;border-radius:8px;font-size:12.5px;margin-top:6px}
+    .wrap{max-width:520px;margin:0 auto}
+    .box{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:12px}
+    h2{color:var(--red);font-size:20px;margin-bottom:6px;text-align:center}
+    .sub{color:var(--muted);font-size:13px;text-align:center;margin-bottom:10px}
+    input,textarea,select{width:100%;padding:11px;margin-top:8px;border-radius:10px;border:1px solid var(--border);background:#09090d;color:#fff;font-size:14px;font-family:inherit}
+    button{width:100%;padding:11px;margin-top:8px;border:0;border-radius:10px;background:var(--red);color:#fff;font-weight:700;font-size:14px;cursor:pointer}
+    button.sec{background:var(--card2);border:1px solid var(--border)}
+    button.sm{width:auto;margin-top:0;padding:6px 10px;font-size:12px}
+    .top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+    .badge{background:#35080d;color:#fecaca;border:1px solid var(--red);padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700}
+    .post{background:#0d0d12;border:1px solid var(--border);border-radius:12px;padding:12px;margin-top:10px}
+    .row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+    .quote{border-right:3px solid var(--red);background:#1b070a;padding:12px;border-radius:8px;margin:8px 0;font-weight:700}
+    img,video{width:100%;max-height:340px;border-radius:10px;margin-top:8px;background:#000;object-fit:cover}
+    .list-item{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px}
+    .list-item:last-child{border-bottom:none}
+    .msg{font-size:13px;margin-top:8px;text-align:center;color:var(--green)}
   </style>
 </head>
 <body>
-  <!-- تسجيل الدخول بالبريد الإلكتروني -->
-  <div id="authView" class="center">
-    <div class="box">
-      <div class="brand">برولي</div>
-      <div class="sub">تسجيل الدخول بالبريد الإلكتروني</div>
-      <input id="emailInput" type="email" autocomplete="username" placeholder="البريد الإلكتروني" />
-      <input id="passInput" type="password" autocomplete="current-password" placeholder="كلمة المرور (6 أحرف فأكثر)" />
-      <button id="loginBtn" class="btn" type="button">تسجيل الدخول</button>
-      <button id="signupBtn" class="btn sec" type="button">إنشاء حساب جديد</button>
-      <div id="authMsg">جاهز لتسجيل الدخول بالبريد الإلكتروني</div>
+  <div class="wrap">
+    <!-- الدخول -->
+    <div id="loginBox" class="box">
+      <h2>برولي</h2>
+      <div class="sub">دخول الأعضاء وصاحب التطبيق</div>
+      <input id="em" type="email" value="opop66202@gmail.com" placeholder="البريد الإلكتروني" />
+      <input id="pw" type="password" placeholder="كلمة المرور" />
+      <button id="btnIn" type="button">دخول الآن</button>
+      <div id="msg" class="msg">جاهز</div>
+    </div>
+
+    <!-- التطبيق بعد الدخول -->
+    <div id="appBox" class="hidden">
+      <div class="box top">
+        <div>
+          <strong style="color:var(--red)">برولي</strong>
+          <div id="who" style="font-size:12px;color:var(--muted)"></div>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+          <span id="ownerBadge" class="badge hidden">متحكم • أدمن</span>
+          <button id="btnToggleAdmin" class="sm hidden" type="button">لوحة التحكم</button>
+          <button id="btnOut" class="sec sm" type="button">خروج</button>
+        </div>
+      </div>
+
+      <!-- لوحة تحكم المتحكم (الأدمن) -->
+      <div id="adminBox" class="box hidden" style="border-color:var(--red);background:#160608">
+        <div class="row">
+          <strong style="color:var(--red)">لوحة تحكم صاحب التطبيق</strong>
+          <button id="btnCloseAdmin" class="sec sm" type="button">إخفاء</button>
+        </div>
+        <div id="stats" style="font-size:13px;color:var(--muted);margin-bottom:8px"></div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button id="btnResetPosts" class="sec sm" type="button">استعادة منشور افتراضي</button>
+          <button id="btnClearPosts" class="sm" type="button">مسح كل المنشورات</button>
+          <button id="btnWipeAll" class="sec sm" type="button">تصفير كل البيانات</button>
+        </div>
+        <div style="display:flex;gap:6px;margin-top:10px">
+          <input id="banInput" type="email" placeholder="إيميل عضو لحظره..." style="margin-top:0" />
+          <button id="btnBan" class="sm" type="button">حظر</button>
+        </div>
+        <div id="banList" style="margin-top:8px"></div>
+      </div>
+
+      <!-- نشر منشور / مقولة / صورة / فيديو -->
+      <div class="box">
+        <textarea id="postText" rows="2" placeholder="اكتب منشوراً أو مقولة..."></textarea>
+        <input id="postUrl" type="url" placeholder="رابط صورة أو فيديو (MP4) — اختياري" />
+        <select id="postType">
+          <option value="منشور">منشور</option>
+          <option value="مقولة">مقولة</option>
+          <option value="صورة">صورة</option>
+          <option value="فيديو">فيديو</option>
+        </select>
+        <button id="btnPublish" type="button">نشر</button>
+      </div>
+
+      <!-- الخلاصة -->
+      <div id="feed"></div>
     </div>
   </div>
 
-  <!-- واجهة فيسبوك -->
-  <div id="appView" class="app hidden">
-    <header>
-      <div class="brand" style="font-size:20px;margin:0">برولي</div>
-      <div style="display:flex;gap:8px;align-items:center">
-        <span id="who" style="font-size:12px;color:var(--muted)"></span>
-        <button id="logoutBtn" class="logout" type="button">خروج</button>
-      </div>
-    </header>
-
-    <section class="section">
-      <div class="card"><div class="row" id="storiesRow"></div></div>
-
-      <div class="card">
-        <textarea id="postInput" rows="2" placeholder="بماذا تفكر؟ اكتب منشوراً أو مقولة..."></textarea>
-        <input id="postMediaUrl" type="url" placeholder="رابط صورة أو فيديو (YouTube / MP4) — اختياري" />
-        <div class="file-row">
-          <label class="file-lbl">📷 اختر صورة<input id="postImgFile" type="file" accept="image/*" /></label>
-          <label class="file-lbl">🎥 اختر فيديو<input id="postVidFile" type="file" accept="video/*" /></label>
-        </div>
-        <div id="pickedInfo" style="font-size:11.5px;color:var(--green);margin-top:6px"></div>
-        <div class="inline">
-          <select id="postType">
-            <option value="منشور">منشور</option>
-            <option value="مقولة">مقولة</option>
-            <option value="مهرجانات">مهرجانات</option>
-            <option value="أخبار">أخبار</option>
-          </select>
-          <button id="publishBtn" type="button">نشر</button>
-        </div>
-      </div>
-
-      <div class="row" style="margin-bottom:12px" id="filtersRow">
-        <button class="chip active" data-f="الكل" type="button">الكل</button>
-        <button class="chip" data-f="مقولة" type="button">مقولات</button>
-        <button class="chip" data-f="صورة" type="button">صور</button>
-        <button class="chip" data-f="فيديو" type="button">فيديوهات</button>
-        <button class="chip" data-f="مهرجانات" type="button">مهرجانات</button>
-      </div>
-
-      <div id="feedList"></div>
-    </section>
-  </div>
-
   <script>
-    const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-    const authMsg = document.getElementById("authMsg");
-    const setAuthMsg = (t, err = false) => { authMsg.textContent = t; authMsg.style.color = err ? "#f87171" : "#4ade80"; };
+    (function () {
+      var OWNER = "opop66202@gmail.com";
+      var state = {
+        email: "",
+        isOwner: false,
+        posts: [
+          { id: 1, author: "الإدارة", type: "مقولة", text: "الثبات في وقت الضغط هو اللي بيصنع الفرق.", url: "", pinned: true, likes: 1 }
+        ],
+        banned: []
+      };
 
-    const mem = {};
-    const readS = (k, f) => { try { const v = JSON.parse(localStorage.getItem(k) || "null"); return Array.isArray(v) && v.length ? v : f; } catch { return mem[k] || f; } };
-    const writeS = (k, v) => { mem[k] = v; try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
-
-    let currentUser = "عضو";
-    let activeFilter = "الكل";
-    let fbAuth = null;
-    let fbInstance = null;
-
-    let stories = readS("fb_only_st", [{ author: "الإدارة", text: "أهلاً بكم في صفحة برولي" }]);
-    let posts = readS("fb_only_po", [
-      { id: 1, author: "الإدارة", type: "مقولة", text: "الثبات في وقت الضغط هو اللي بيصنع الفرق.", img: "", vid: "", likes: 4, liked: false, comments: [] }
-    ]);
-
-    const savePosts = () => { writeS("fb_only_st", stories); writeS("fb_only_po", posts); };
-
-    function openFeed(email) {
-      currentUser = (email || "عضو").split("@")[0];
-      document.getElementById("who").textContent = currentUser;
-      document.getElementById("authView").classList.add("hidden");
-      document.getElementById("appView").classList.remove("hidden");
-      renderAll();
-    }
-
-    function toEmbed(url) {
-      if (!url) return "";
-      const m = url.trim().match(/(?:youtube\.com\/(?:watch\?v=|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
-      return m ? "https://www.youtube.com/embed/" + m[1] : "";
-    }
-    function isImageUrl(url) { return /\.(png|jpe?g|gif|webp|bmp)(\?.*)?$/i.test(url || ""); }
-    function videoHTML(url) {
-      const emb = toEmbed(url);
-      if (emb) return `<iframe class="media-frame" src="${esc(emb)}" allowfullscreen loading="lazy"></iframe>`;
-      return `<video class="media-vid" src="${esc(url)}" controls playsinline preload="metadata"></video>`;
-    }
-
-    // تسجيل الدخول / إنشاء حساب بالبريد الإلكتروني
-    async function handleAuth(isSignup) {
-      const email = document.getElementById("emailInput").value.trim();
-      const pass = document.getElementById("passInput").value;
-      if (!email || !email.includes("@")) return setAuthMsg("اكتب بريد إلكتروني صحيح.", true);
-      if (!pass || pass.length < 6) return setAuthMsg("كلمة المرور يجب أن تكون 6 أحرف على الأقل.", true);
-
-      if (fbAuth && fbInstance) {
-        setAuthMsg(isSignup ? "جاري إنشاء الحساب..." : "جاري تسجيل الدخول...");
+      function load() {
         try {
-          const fn = isSignup ? fbAuth.createUserWithEmailAndPassword : fbAuth.signInWithEmailAndPassword;
-          const res = await fn(fbInstance, email, pass);
-          try { localStorage.setItem("fb_only_email", res.user.email || email); } catch {}
-          openFeed(res.user.email || email);
-          return;
-        } catch (err) {
-          // لو Firebase مرفوض بسبب الشبكة أو الإعدادات، نسمح بالدخول بالبريد محلياً مع إظهار السبب
-          setAuthMsg("تنبيه Firebase: " + (err.code || err.message) + " — تم الدخول بالبريد محلياً", true);
-        }
+          var p = JSON.parse(localStorage.getItem("broly_ctrl_posts") || "null");
+          var b = JSON.parse(localStorage.getItem("broly_ctrl_banned") || "null");
+          if (Array.isArray(p)) state.posts = p;
+          if (Array.isArray(b)) state.banned = b;
+        } catch (e) {}
+      }
+      function save() {
+        try {
+          localStorage.setItem("broly_ctrl_posts", JSON.stringify(state.posts));
+          localStorage.setItem("broly_ctrl_banned", JSON.stringify(state.banned));
+        } catch (e) {}
+      }
+      function esc(s) {
+        return String(s || "").replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
       }
 
-      try { localStorage.setItem("fb_only_email", email); } catch {}
-      openFeed(email);
-    }
+      load();
 
-    document.getElementById("loginBtn").onclick = () => handleAuth(false);
-    document.getElementById("signupBtn").onclick = () => handleAuth(true);
-    document.getElementById("logoutBtn").onclick = () => {
-      if (fbAuth && fbInstance) { try { fbAuth.signOut(fbInstance); } catch {} }
-      try { localStorage.removeItem("fb_only_email"); } catch {}
-      document.getElementById("appView").classList.add("hidden");
-      document.getElementById("authView").classList.remove("hidden");
-    };
+      var loginBox = document.getElementById("loginBox");
+      var appBox = document.getElementById("appBox");
+      var adminBox = document.getElementById("adminBox");
+      var msg = document.getElementById("msg");
 
-    // نشر المنشورات
-    const pImgFile = document.getElementById("postImgFile");
-    const pVidFile = document.getElementById("postVidFile");
-    const pickedInfo = document.getElementById("pickedInfo");
-    const updatePicked = () => {
-      const a = [];
-      if (pImgFile.files[0]) a.push("صورة: " + pImgFile.files[0].name);
-      if (pVidFile.files[0]) a.push("فيديو: " + pVidFile.files[0].name);
-      pickedInfo.textContent = a.join(" • ");
-    };
-    pImgFile.onchange = updatePicked;
-    pVidFile.onchange = updatePicked;
+      document.getElementById("btnIn").addEventListener("click", function () {
+        var e = (document.getElementById("em").value || "").trim().toLowerCase();
+        var p = document.getElementById("pw").value || "";
+        if (!e || e.indexOf("@") === -1) { msg.style.color = "#f87171"; msg.textContent = "اكتب بريد صحيح"; return; }
+        if (p.length < 1) { msg.style.color = "#f87171"; msg.textContent = "اكتب كلمة المرور"; return; }
 
-    document.getElementById("publishBtn").onclick = () => {
-      const text = document.getElementById("postInput").value.trim();
-      const url = document.getElementById("postMediaUrl").value.trim();
-      const imgF = pImgFile.files[0];
-      const vidF = pVidFile.files[0];
-      const type = document.getElementById("postType").value;
-      if (!text && !url && !imgF && !vidF) return alert("اكتب نصاً أو اختر صورة أو فيديو.");
-
-      let img = "", vid = "";
-      if (imgF) img = URL.createObjectURL(imgF);
-      else if (isImageUrl(url)) img = url;
-      if (vidF) vid = URL.createObjectURL(vidF);
-      else if (url && !img) vid = url;
-
-      posts.unshift({ id: Date.now(), author: currentUser, type, text, img, vid, likes: 0, liked: false, comments: [] });
-      document.getElementById("postInput").value = "";
-      document.getElementById("postMediaUrl").value = "";
-      pImgFile.value = ""; pVidFile.value = ""; pickedInfo.textContent = "";
-      activeFilter = "الكل";
-      document.querySelectorAll("#filtersRow .chip").forEach(x => x.classList.toggle("active", x.dataset.f === "الكل"));
-      savePosts();
-      renderFeed();
-    };
-
-    document.querySelectorAll("#filtersRow .chip").forEach(ch => {
-      ch.onclick = () => {
-        document.querySelectorAll("#filtersRow .chip").forEach(x => x.classList.remove("active"));
-        ch.classList.add("active");
-        activeFilter = ch.dataset.f;
-        renderFeed();
-      };
-    });
-
-    function renderFeed() {
-      const list = posts.filter(p => {
-        if (activeFilter === "الكل") return true;
-        if (activeFilter === "صورة") return !!p.img;
-        if (activeFilter === "فيديو") return !!p.vid;
-        return p.type === activeFilter;
-      });
-      document.getElementById("feedList").innerHTML = list.map(p => `
-        <div class="card">
-          <div class="user-row">
-            <div class="user-info">
-              <div class="avatar">${esc(p.author.charAt(0))}</div>
-              <div>
-                <div style="font-weight:700;font-size:14px">${esc(p.author)}</div>
-                <span class="badge">${esc(p.type)}</span>
-              </div>
-            </div>
-            <button class="pill" data-del="${p.id}">حذف</button>
-          </div>
-          ${p.text ? (p.type === "مقولة" ? `<div class="quote-box">“${esc(p.text)}”</div>` : `<div class="post-text">${esc(p.text)}</div>`) : ""}
-          ${p.img ? `<img class="post-img" src="${esc(p.img)}" alt="صورة" />` : ""}
-          ${p.vid ? videoHTML(p.vid) : ""}
-          <div class="actions">
-            <button class="act ${p.liked ? "liked" : ""}" data-like="${p.id}">إعجاب (${p.likes})</button>
-            <button class="act" data-tog="${p.id}">تعليقات (${p.comments.length})</button>
-          </div>
-          <div class="hidden" id="cb-${p.id}">
-            ${p.comments.map(c => `<div class="comment"><strong>${esc(c.author)}:</strong> ${esc(c.text)}</div>`).join("")}
-            <div class="inline"><input id="ci-${p.id}" placeholder="اكتب تعليقاً..." /><button data-csend="${p.id}">إرسال</button></div>
-          </div>
-        </div>
-      `).join("") || `<div class="card" style="text-align:center;color:var(--muted)">لا توجد منشورات.</div>`;
-
-      document.querySelectorAll("[data-like]").forEach(b => b.onclick = () => {
-        const p = posts.find(x => x.id === +b.dataset.like); if (!p) return;
-        p.liked = !p.liked; p.likes += p.liked ? 1 : -1; savePosts(); renderFeed();
-      });
-      document.querySelectorAll("[data-del]").forEach(b => b.onclick = () => {
-        posts = posts.filter(x => x.id !== +b.dataset.del); savePosts(); renderFeed();
-      });
-      document.querySelectorAll("[data-tog]").forEach(b => b.onclick = () => document.getElementById("cb-" + b.dataset.tog).classList.toggle("hidden"));
-      document.querySelectorAll("[data-csend]").forEach(b => b.onclick = () => {
-        const id = +b.dataset.csend, inp = document.getElementById("ci-" + id);
-        if (!inp.value.trim()) return;
-        posts.find(x => x.id === id).comments.push({ author: currentUser, text: inp.value.trim() });
-        savePosts(); renderFeed(); document.getElementById("cb-" + id).classList.remove("hidden");
-      });
-    }
-
-    function renderAll() {
-      const sr = document.getElementById("storiesRow");
-      sr.innerHTML = `<div class="story" id="addStory"><div class="ring">+</div><span>حالتك</span></div>` +
-        stories.map(s => `<div class="story" data-s="${esc(s.author)}::${esc(s.text)}"><div class="ring">${esc(s.author.charAt(0))}</div><span>${esc(s.author)}</span></div>`).join("");
-      document.getElementById("addStory").onclick = () => {
-        const t = prompt("اكتب حالتك:"); if (!t || !t.trim()) return;
-        stories.unshift({ author: currentUser, text: t.trim() }); savePosts(); renderAll();
-      };
-      sr.querySelectorAll("[data-s]").forEach(el => el.onclick = () => {
-        const [a, ...r] = el.dataset.s.split("::"); alert(`${a}:\n\n${r.join("::")}`);
-      });
-      renderFeed();
-    }
-
-    // استرجاع جلسة سابقة إن وجدت
-    try {
-      const savedEmail = localStorage.getItem("fb_only_email");
-      if (savedEmail) openFeed(savedEmail);
-    } catch {}
-  </script>
-
-  <!-- Firebase اختياري في الخلفية بدون تعطيل الواجهة -->
-  <script type="module">
-    try {
-      const [{ initializeApp }, authMod] = await Promise.all([
-        import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"),
-        import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js")
-      ]);
-      const app = initializeApp({
-        apiKey: "AIzaSyC0MIX9UWRhkrb_1W1zahu2I-RdiuRiD6E",
-        authDomain: "broly-6bf42.firebaseapp.com",
-        projectId: "broly-6bf42",
-        appId: "1:754982517566:web:475bcaed291064d95d4a6f"
-      });
-      fbInstance = authMod.getAuth(app);
-      fbAuth = authMod;
-      setAuthMsg("Firebase متصل — جاهز بالبريد الإلكتروني");
-      authMod.onAuthStateChanged(fbInstance, u => {
-        if (u && u.email) {
-          try { localStorage.setItem("fb_only_email", u.email); } catch {}
-          openFeed(u.email);
+        var isOwner = (e === OWNER);
+        if (!isOwner && state.banned.indexOf(e) !== -1) {
+          msg.style.color = "#f87171";
+          msg.textContent = "هذا الحساب محظور من صاحب التطبيق";
+          return;
         }
+
+        state.email = e;
+        state.isOwner = isOwner;
+        document.getElementById("who").textContent = e;
+        document.getElementById("ownerBadge").classList.toggle("hidden", !isOwner);
+        document.getElementById("btnToggleAdmin").classList.toggle("hidden", !isOwner);
+        adminBox.classList.toggle("hidden", !isOwner);
+
+        loginBox.classList.add("hidden");
+        appBox.classList.remove("hidden");
+        render();
       });
-    } catch {}
+
+      document.getElementById("btnOut").addEventListener("click", function () {
+        appBox.classList.add("hidden");
+        loginBox.classList.remove("hidden");
+        msg.style.color = "#4ade80";
+        msg.textContent = "تم الخروج";
+      });
+
+      document.getElementById("btnToggleAdmin").addEventListener("click", function () {
+        if (!state.isOwner) return;
+        adminBox.classList.toggle("hidden");
+        renderAdmin();
+      });
+      document.getElementById("btnCloseAdmin").addEventListener("click", function () {
+        adminBox.classList.add("hidden");
+      });
+
+      document.getElementById("btnPublish").addEventListener("click", function () {
+        var text = (document.getElementById("postText").value || "").trim();
+        var url = (document.getElementById("postUrl").value || "").trim();
+        var type = document.getElementById("postType").value;
+        if (!text && !url) return;
+        state.posts.unshift({
+          id: Date.now(),
+          author: state.email.split("@")[0] || "عضو",
+          type: type,
+          text: text,
+          url: url,
+          pinned: false,
+          likes: 0
+        });
+        document.getElementById("postText").value = "";
+        document.getElementById("postUrl").value = "";
+        save();
+        render();
+      });
+
+      document.getElementById("btnResetPosts").addEventListener("click", function () {
+        if (!state.isOwner) return;
+        state.posts = [{ id: 1, author: "الإدارة", type: "مقولة", text: "الثبات في وقت الضغط هو اللي بيصنع الفرق.", url: "", pinned: true, likes: 1 }];
+        save(); render();
+      });
+      document.getElementById("btnClearPosts").addEventListener("click", function () {
+        if (!state.isOwner) return;
+        state.posts = [];
+        save(); render();
+      });
+      document.getElementById("btnWipeAll").addEventListener("click", function () {
+        if (!state.isOwner) return;
+        state.posts = []; state.banned = [];
+        save(); render();
+      });
+      document.getElementById("btnBan").addEventListener("click", function () {
+        if (!state.isOwner) return;
+        var b = (document.getElementById("banInput").value || "").trim().toLowerCase();
+        if (!b || b === OWNER) return;
+        if (state.banned.indexOf(b) === -1) state.banned.push(b);
+        document.getElementById("banInput").value = "";
+        save(); renderAdmin();
+      });
+
+      function renderAdmin() {
+        if (!state.isOwner) return;
+        document.getElementById("stats").textContent =
+          "المنشورات: " + state.posts.length + " • المحظورون: " + state.banned.length;
+        document.getElementById("banList").innerHTML = state.banned.map(function (b) {
+          return '<div class="list-item"><span>' + esc(b) + '</span><button class="sec sm" data-unban="' + esc(b) + '">فك</button></div>';
+        }).join("") || '<div style="font-size:12px;color:var(--muted)">لا يوجد محظورون</div>';
+
+        document.querySelectorAll("[data-unban]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var target = btn.getAttribute("data-unban");
+            state.banned = state.banned.filter(function (x) { return x !== target; });
+            save(); renderAdmin();
+          });
+        });
+      }
+
+      function render() {
+        renderAdmin();
+        var sorted = state.posts.slice().sort(function (a, b) {
+          return (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || b.id - a.id;
+        });
+
+        document.getElementById("feed").innerHTML = sorted.map(function (p) {
+          var media = "";
+          if (p.url) {
+            if (p.type === "فيديو" || /\.(mp4|webm|mov)(\?.*)?$/i.test(p.url)) {
+              media = '<video src="' + esc(p.url) + '" controls playsinline></video>';
+            } else {
+              media = '<img src="' + esc(p.url) + '" alt="ميديا" />';
+            }
+          }
+          var body = p.text
+            ? (p.type === "مقولة" ? '<div class="quote">“' + esc(p.text) + '”</div>' : '<div style="margin:6px 0">' + esc(p.text) + '</div>')
+            : "";
+          var ctrl = "";
+          if (state.isOwner) {
+            ctrl = '<button class="sec sm" data-pin="' + p.id + '">' + (p.pinned ? "إلغاء التثبيت" : "تثبيت") + '</button>' +
+                   '<button class="sm" data-del="' + p.id + '">حذف</button>';
+          }
+          return '<div class="box post">' +
+            '<div class="row"><div><strong>' + esc(p.author) + '</strong> <span class="badge">' + esc(p.type) + '</span>' + (p.pinned ? ' <span class="badge">مثبّت</span>' : '') + '</div>' +
+            '<div style="display:flex;gap:6px">' + ctrl + '</div></div>' +
+            body + media +
+            '<button class="sec sm" style="margin-top:8px" data-like="' + p.id + '">إعجاب (' + p.likes + ')</button>' +
+          '</div>';
+        }).join("") || '<div class="box sub">لا توجد منشورات</div>';
+
+        document.querySelectorAll("[data-like]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var id = +btn.getAttribute("data-like");
+            var p = state.posts.find(function (x) { return x.id === id; });
+            if (p) { p.likes += 1; save(); render(); }
+          });
+        });
+        document.querySelectorAll("[data-pin]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var id = +btn.getAttribute("data-pin");
+            var p = state.posts.find(function (x) { return x.id === id; });
+            if (p) { p.pinned = !p.pinned; save(); render(); }
+          });
+        });
+        document.querySelectorAll("[data-del]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var id = +btn.getAttribute("data-del");
+            state.posts = state.posts.filter(function (x) { return x.id !== id; });
+            save(); render();
+          });
+        });
+      }
+    })();
   </script>
 </body>
 </html>

@@ -3,30 +3,87 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#e50914" />
+  <link id="pwaManifest" rel="manifest" />
   <title>برولي التواصل</title>
   <style>
-    :root { --bg:#000; --card:#121216; --border:#26262e; --red:#e50914; --text:#fff; --muted:#9ca3af; }
-    * { box-sizing:border-box; margin:0; padding:0; }
-    body { font-family:system-ui,sans-serif; background:var(--bg); color:var(--text); min-height:100vh; }
-    .hidden { display:none !important; }
-    .center { min-height:100vh; display:flex; align-items:center; justify-content:center; padding:16px; }
-    .auth-box { width:100%; max-width:380px; background:var(--card); border:1px solid var(--border); border-radius:16px; padding:24px; text-align:center; }
-    .brand { font-size:28px; font-weight:900; color:var(--red); margin-bottom:6px; }
-    .sub { color:var(--muted); font-size:13px; margin-bottom:16px; }
-    input, button { width:100%; padding:12px; margin-top:10px; border-radius:10px; border:1px solid var(--border); font-size:14px; font-family:inherit; }
-    input { background:#09090b; color:var(--text); }
-    button { background:var(--red); color:#fff; border:none; font-weight:700; cursor:pointer; }
-    .sec { background:#1d1d24; }
-    #msg { margin-top:12px; font-size:13px; min-height:20px; word-break:break-word; }
+    :root {
+      --bg: #000;
+      --card: #121216;
+      --card-2: #1a1a20;
+      --border: #26262e;
+      --red: #e50914;
+      --red-grad: linear-gradient(135deg, #7f0000, #e50914, #ff4d4d);
+      --text: #fff;
+      --muted: #9ca3af;
+      --green: #22c55e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+    .hidden { display: none !important; }
 
-    .app { max-width:520px; margin:0 auto; min-height:100vh; padding-bottom:64px; border-left:1px solid var(--border); border-right:1px solid var(--border); }
-    header { position:sticky; top:0; background:#0d0d10; border-bottom:1px solid var(--border); padding:12px 14px; display:flex; justify-content:space-between; align-items:center; z-index:20; }
-    .logout { width:auto; margin:0; padding:6px 12px; background:#1d1d24; font-size:12px; }
-    .section { padding:14px; }
-    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px; margin-bottom:12px; }
-    .nav { position:fixed; bottom:0; left:50%; transform:translateX(-50%); width:100%; max-width:520px; background:#0d0d10; border-top:1px solid var(--border); display:flex; }
-    .nav button { margin:0; border-radius:0; background:transparent; color:var(--muted); padding:12px 6px; font-size:12px; }
-    .nav button.active { color:var(--red); border-top:2px solid var(--red); }
+    /* شاشة الدخول */
+    .center { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 16px; }
+    .auth-box { width: 100%; max-width: 390px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; text-align: center; }
+    .brand { font-size: 28px; font-weight: 900; background: var(--red-grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 6px; }
+    .sub { color: var(--muted); font-size: 13px; margin-bottom: 14px; }
+    input, textarea, select { width: 100%; padding: 12px; margin-top: 10px; border-radius: 10px; border: 1px solid var(--border); background: #09090b; color: var(--text); font-size: 14px; font-family: inherit; outline: none; }
+    input:focus, textarea:focus, select:focus { border-color: var(--red); }
+    button { font-family: inherit; cursor: pointer; border: none; }
+    .btn { width: 100%; padding: 12px; margin-top: 10px; border-radius: 10px; background: var(--red); color: #fff; font-weight: 700; font-size: 14px; }
+    .sec { background: var(--card-2); border: 1px solid var(--border); }
+    #msg { margin-top: 12px; font-size: 13px; min-height: 20px; word-break: break-word; }
+
+    /* هيكل التطبيق */
+    .app { max-width: 540px; margin: 0 auto; min-height: 100vh; padding-bottom: 68px; border-left: 1px solid var(--border); border-right: 1px solid var(--border); }
+    header { position: sticky; top: 0; background: rgba(12,12,16,.95); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; z-index: 30; }
+    .logout { padding: 6px 12px; border-radius: 8px; background: var(--card-2); color: #fff; border: 1px solid var(--border); font-size: 12px; font-weight: 700; }
+    .section { padding: 12px 14px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+
+    /* الحالات والفلاتر */
+    .row-scroll { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+    .row-scroll::-webkit-scrollbar { display: none; }
+    .story { min-width: 68px; text-align: center; cursor: pointer; flex-shrink: 0; }
+    .ring { width: 58px; height: 58px; margin: 0 auto 5px; border-radius: 50%; padding: 2px; background: var(--red-grad); display: flex; align-items: center; justify-content: center; }
+    .ring-in { width: 100%; height: 100%; border-radius: 50%; background: #15151a; border: 2px solid #000; display: flex; align-items: center; justify-content: center; font-weight: 800; }
+    .story span { font-size: 11px; color: var(--muted); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .chip { padding: 6px 13px; border-radius: 999px; background: var(--card-2); color: var(--muted); border: 1px solid var(--border); font-size: 12px; font-weight: 700; white-space: nowrap; }
+    .chip.active { background: var(--red); color: #fff; border-color: var(--red); }
+
+    /* المنشورات */
+    .user-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--red-grad); display: flex; align-items: center; justify-content: center; font-weight: 800; position: relative; flex-shrink: 0; }
+    .dot { position: absolute; bottom: 0; left: 0; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--card); background: var(--muted); }
+    .dot.on { background: var(--green); }
+    .post-text { font-size: 14.5px; line-height: 1.6; margin: 8px 0 10px; white-space: pre-wrap; }
+    .actions { display: flex; gap: 8px; border-top: 1px solid var(--border); padding-top: 8px; }
+    .act { flex: 1; padding: 7px; border-radius: 8px; background: transparent; color: var(--muted); font-size: 13px; font-weight: 700; }
+    .act.liked { color: var(--red); }
+    .inline { display: flex; gap: 8px; margin-top: 8px; }
+    .inline input { margin-top: 0; flex: 1; padding: 9px 12px; }
+    .inline button { padding: 0 14px; border-radius: 10px; background: var(--red); color: #fff; font-weight: 700; }
+    .comment { background: var(--card-2); padding: 7px 10px; border-radius: 8px; font-size: 12.5px; margin-top: 6px; }
+
+    /* تيك توك */
+    .reel { background: radial-gradient(circle at top, #3b0006, #0b0b0e 75%); border: 1px solid var(--border); border-radius: 14px; padding: 24px 18px; margin-bottom: 12px; }
+    .reel-txt { font-size: 19px; font-weight: 800; text-align: center; padding: 26px 8px; line-height: 1.5; }
+    .reel-foot { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(255,255,255,.12); padding-top: 12px; }
+
+    /* واتساب وماسنجر */
+    .list-row { display: flex; align-items: center; justify-content: space-between; padding: 11px 0; border-bottom: 1px solid var(--border); gap: 10px; }
+    .list-row:last-child { border-bottom: none; }
+    .pill { padding: 6px 12px; border-radius: 8px; background: var(--red); color: #fff; font-size: 12px; font-weight: 700; }
+    .pill.out { background: var(--card-2); border: 1px solid var(--border); }
+    .msgs { max-height: 360px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 8px 0; }
+    .bub { max-width: 78%; padding: 9px 12px; border-radius: 12px; font-size: 13.5px; }
+    .bub.me { align-self: flex-start; background: var(--red); }
+    .bub.other { align-self: flex-end; background: var(--card-2); }
+
+    /* تنقل سفلي */
+    .nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 540px; background: rgba(12,12,16,.98); border-top: 1px solid var(--border); display: flex; z-index: 30; }
+    .nav button { flex: 1; padding: 11px 4px; background: transparent; color: var(--muted); font-size: 11.5px; font-weight: 700; }
+    .nav button.active { color: var(--red); border-top: 2px solid var(--red); }
   </style>
 </head>
 <body>
@@ -36,30 +93,95 @@
       <div class="sub">فيسبوك • تيك توك • واتساب • ماسنجر</div>
       <input id="email" type="email" autocomplete="username" placeholder="البريد الإلكتروني" />
       <input id="password" type="password" autocomplete="current-password" placeholder="كلمة المرور" />
-      <button id="loginBtn" type="button">تسجيل الدخول</button>
-      <button id="signupBtn" class="sec" type="button">إنشاء حساب جديد</button>
+      <button id="loginBtn" class="btn" type="button">تسجيل الدخول</button>
+      <button id="signupBtn" class="btn sec" type="button">إنشاء حساب جديد</button>
       <div id="msg">جاري التحميل...</div>
     </div>
   </div>
 
   <div id="appView" class="app hidden">
     <header>
-      <div class="brand" style="font-size:19px; margin:0;">برولي التواصل</div>
-      <button id="logoutBtn" class="logout" type="button">خروج</button>
+      <div class="brand" style="font-size:19px;margin:0;">برولي التواصل</div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <span id="who" style="font-size:12px;color:var(--muted);"></span>
+        <button id="logoutBtn" class="logout" type="button">خروج</button>
+      </div>
     </header>
 
-    <div id="tab-fb" class="section">
-      <div class="card"><strong>فيسبوك</strong><p style="color:var(--muted); margin-top:6px;">منشورات وحالات وفلاتر جاهزة.</p></div>
-    </div>
-    <div id="tab-tt" class="section hidden">
-      <div class="card"><strong>تيك توك</strong><p style="color:var(--muted); margin-top:6px;">ريلز ومقاطع عمودية.</p></div>
-    </div>
-    <div id="tab-wa" class="section hidden">
-      <div class="card"><strong>واتساب</strong><p style="color:var(--muted); margin-top:6px;">دردشات فورية.</p></div>
-    </div>
-    <div id="tab-ms" class="section hidden">
-      <div class="card"><strong>ماسنجر</strong><p style="color:var(--muted); margin-top:6px;">المتصلون الآن.</p></div>
-    </div>
+    <!-- فيسبوك -->
+    <section id="tab-fb" class="section">
+      <div class="card">
+        <div class="row-scroll" id="storiesRow"></div>
+      </div>
+      <div class="card">
+        <textarea id="postInput" rows="2" placeholder="اكتب منشوراً للأعضاء..."></textarea>
+        <div class="inline">
+          <select id="postCat" style="margin-top:0;flex:1;">
+            <option value="عام">عام</option>
+            <option value="مهرجانات">مهرجانات</option>
+            <option value="أخبار">أخبار</option>
+          </select>
+          <button id="publishBtn" type="button">نشر</button>
+        </div>
+      </div>
+      <div class="row-scroll" style="margin-bottom:12px;" id="filtersRow">
+        <button class="chip active" data-f="الكل" type="button">الكل</button>
+        <button class="chip" data-f="عام" type="button">عام</button>
+        <button class="chip" data-f="مهرجانات" type="button">مهرجانات</button>
+        <button class="chip" data-f="أخبار" type="button">أخبار</button>
+      </div>
+      <div id="feedList"></div>
+    </section>
+
+    <!-- تيك توك -->
+    <section id="tab-tt" class="section hidden">
+      <div class="card">
+        <div class="inline" style="margin-top:0;">
+          <input id="reelInput" type="text" placeholder="أضف مقطع/فكرة ريلز..." />
+          <button id="addReelBtn" type="button">إضافة</button>
+        </div>
+      </div>
+      <div id="reelsList"></div>
+    </section>
+
+    <!-- واتساب -->
+    <section id="tab-wa" class="section hidden">
+      <div id="waListView" class="card">
+        <strong style="display:block;margin-bottom:8px;">دردشات واتساب</strong>
+        <div id="chatsList"></div>
+      </div>
+      <div id="waRoomView" class="card hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:8px;">
+          <strong id="roomTitle">محادثة</strong>
+          <button id="backRoomBtn" class="logout" type="button">رجوع</button>
+        </div>
+        <div id="msgsArea" class="msgs"></div>
+        <div class="inline">
+          <input id="msgInput" type="text" placeholder="اكتب رسالتك..." />
+          <button id="sendMsgBtn" type="button">إرسال</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ماسنجر + مجموعات + أعضاء -->
+    <section id="tab-ms" class="section hidden">
+      <div class="card">
+        <strong style="display:block;margin-bottom:8px;">المتصلون الآن (ماسنجر)</strong>
+        <div class="row-scroll" id="onlineRow"></div>
+      </div>
+      <div class="card">
+        <strong style="display:block;margin-bottom:8px;">المجموعات</strong>
+        <div class="inline" style="margin-top:0;margin-bottom:8px;">
+          <input id="groupInput" type="text" placeholder="اسم مجموعة جديدة..." />
+          <button id="addGroupBtn" type="button">إنشاء</button>
+        </div>
+        <div id="groupsList"></div>
+      </div>
+      <div class="card">
+        <strong style="display:block;margin-bottom:8px;">قائمة الأعضاء</strong>
+        <div id="membersList"></div>
+      </div>
+    </section>
 
     <nav class="nav">
       <button class="active" data-tab="tab-fb" type="button">فيسبوك</button>
@@ -70,53 +192,31 @@
   </div>
 
   <script type="module">
+    // تسجيل Manifest و Service Worker مدمجين داخل نفس الملف
+    const manifestObj = {
+      name: "برولي التواصل",
+      short_name: "برولي",
+      start_url: "./",
+      display: "standalone",
+      background_color: "#000000",
+      theme_color: "#e50914",
+      lang: "ar",
+      dir: "rtl"
+    };
+    const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: "application/json" });
+    document.getElementById("pwaManifest").href = URL.createObjectURL(manifestBlob);
+
+    if ("serviceWorker" in navigator) {
+      const swCode = `self.addEventListener("install",()=>self.skipWaiting());self.addEventListener("activate",e=>e.waitUntil(self.clients.claim()));`;
+      const swUrl = URL.createObjectURL(new Blob([swCode], { type: "application/javascript" }));
+      navigator.serviceWorker.register(swUrl).catch(() => {});
+    }
+
     const msgEl = document.getElementById("msg");
     const setMsg = (t, err = false) => { msgEl.textContent = t; msgEl.style.color = err ? "#f87171" : "#4ade80"; };
     window.addEventListener("error", e => setMsg("JS: " + e.message, true));
     window.addEventListener("unhandledrejection", e => setMsg("Promise: " + (e.reason?.message || e.reason), true));
 
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-
-    const app = initializeApp({
-      apiKey: "AIzaSyC0MIX9UWRhkrb_1W1zahu2I-RdiuRiD6E",
-      authDomain: "broly-6bf42.firebaseapp.com",
-      projectId: "broly-6bf42",
-      appId: "1:754982517566:web:475bcaed291064d95d4a6f"
-    });
-    const auth = getAuth(app);
-    setMsg("جاهز للدخول");
-
-    const emailEl = document.getElementById("email");
-    const passEl = document.getElementById("password");
-
-    onAuthStateChanged(auth, (user) => {
-      document.getElementById("authView").classList.toggle("hidden", !!user);
-      document.getElementById("appView").classList.toggle("hidden", !user);
-    });
-
-    document.getElementById("loginBtn").addEventListener("click", async () => {
-      setMsg("جاري تسجيل الدخول...");
-      try { await signInWithEmailAndPassword(auth, emailEl.value.trim(), passEl.value); }
-      catch (e) { setMsg(`${e.code || "err"}: ${e.message}`, true); }
-    });
-
-    document.getElementById("signupBtn").addEventListener("click", async () => {
-      setMsg("جاري إنشاء الحساب...");
-      try { await createUserWithEmailAndPassword(auth, emailEl.value.trim(), passEl.value); }
-      catch (e) { setMsg(`${e.code || "err"}: ${e.message}`, true); }
-    });
-
-    document.getElementById("logoutBtn").addEventListener("click", () => signOut(auth));
-
-    document.querySelectorAll(".nav button").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".nav button").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        ["tab-fb","tab-tt","tab-wa","tab-ms"].forEach(id => document.getElementById(id).classList.add("hidden"));
-        document.getElementById(btn.dataset.tab).classList.remove("hidden");
-      });
-    });
-  </script>
-</body>
-</html>
+    import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut }
+    

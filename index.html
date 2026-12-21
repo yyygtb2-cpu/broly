@@ -1,82 +1,34 @@
-  <script type="module">
-    const msgEl = document.getElementById("msg");
-    const setMsg = (t, err = false) => {
-      if (!msgEl) return;
-      msgEl.textContent = t;
-      msgEl.style.color = err ? "#f87171" : "#4ade80";
-    };
-
-    window.addEventListener("error", (e) => setMsg("JS: " + e.message, true));
-    window.addEventListener("unhandledrejection", (e) => setMsg("Promise: " + (e.reason?.message || e.reason), true));
-
-    const emailEl = document.getElementById("email");
-    const passEl = document.getElementById("password");
-    let auth = null;
-    let fbAuthMod = null;
-
-    function enterApp(userLabel) {
-      currentUser = (userLabel || "عضو").split("@")[0];
-      document.getElementById("who").textContent = currentUser;
-      document.getElementById("authView").classList.add("hidden");
-      document.getElementById("appView").classList.remove("hidden");
-      if (typeof renderAll === "function") renderAll();
-    }
-
-    document.getElementById("loginBtn").onclick = async () => {
-      const email = emailEl.value.trim();
-      const pass = passEl.value;
-      if (!email || !pass) return setMsg("اكتب البريد وكلمة المرور", true);
-      if (!auth || !fbAuthMod) return setMsg("Firebase لم يُحمّل بعد", true);
-      setMsg("جاري تسجيل الدخول...");
-      try {
-        await fbAuthMod.signInWithEmailAndPassword(auth, email, pass);
-      } catch (e) {
-        setMsg(`${e.code || "err"}: ${e.message}`, true);
-      }
-    };
-
-    document.getElementById("signupBtn").onclick = async () => {
-      const email = emailEl.value.trim();
-      const pass = passEl.value;
-      if (!email || !pass) return setMsg("اكتب البريد وكلمة المرور", true);
-      if (!auth || !fbAuthMod) return setMsg("Firebase لم يُحمّل بعد", true);
-      setMsg("جاري إنشاء الحساب...");
-      try {
-        await fbAuthMod.createUserWithEmailAndPassword(auth, email, pass);
-      } catch (e) {
-        setMsg(`${e.code || "err"}: ${e.message}`, true);
-      }
-    };
-
-    (async () => {
-      try {
-        const [{ initializeApp }, authMod] = await Promise.all([
-          import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"),
-          import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js")
-        ]);
-        fbAuthMod = authMod;
-        const app = initializeApp({
-          apiKey: "AIzaSyC0MIX9UWRhkrb_1W1zahu2I-RdiuRiD6E",
-          authDomain: "broly-6bf42.firebaseapp.com",
-          projectId: "broly-6bf42",
-          appId: "1:754982517566:web:475bcaed291064d95d4a6f"
-        });
-        auth = authMod.getAuth(app);
-        setMsg("جاهز للدخول");
-
-        authMod.onAuthStateChanged(auth, (user) => {
-          if (user) {
-            enterApp(user.email || "عضو");
-          } else {
-            document.getElementById("appView").classList.add("hidden");
-            document.getElementById("authView").classList.remove("hidden");
-          }
-        });
-
-        document.getElementById("logoutBtn").onclick = () => authMod.signOut(auth);
-      } catch (e) {
-        setMsg("تعذر تحميل Firebase: " + (e?.message || e), true);
-      }
-    })();
-  </script>
-  
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#e50914" />
+  <link id="pwaManifest" rel="manifest" />
+  <title>برولي التواصل</title>
+  <style>
+    :root{--bg:#000;--card:#121216;--card2:#1a1a20;--border:#26262e;--red:#e50914;--text:#fff;--muted:#9ca3af;--green:#22c55e}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+    .hidden{display:none!important}
+    .center{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}
+    .box{width:100%;max-width:390px;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;text-align:center}
+    .brand{font-size:28px;font-weight:900;color:var(--red);margin-bottom:6px}
+    .sub{color:var(--muted);font-size:13px;margin-bottom:14px}
+    input,textarea,select{width:100%;padding:12px;margin-top:10px;border-radius:10px;border:1px solid var(--border);background:#09090b;color:var(--text);font-size:14px;font-family:inherit;outline:none}
+    button{font-family:inherit;cursor:pointer;border:none}
+    .btn{width:100%;padding:12px;margin-top:10px;border-radius:10px;background:var(--red);color:#fff;font-weight:700;font-size:14px}
+    .sec{background:var(--card2);border:1px solid var(--border)}
+    #msg{margin-top:12px;font-size:13px;min-height:20px;word-break:break-word}
+    .app{max-width:540px;margin:0 auto;min-height:100vh;padding-bottom:68px;border-left:1px solid var(--border);border-right:1px solid var(--border)}
+    header{position:sticky;top:0;background:#0d0d10;border-bottom:1px solid var(--border);padding:12px 14px;display:flex;justify-content:space-between;align-items:center;z-index:20}
+    .logout{padding:6px 12px;border-radius:8px;background:var(--card2);color:#fff;border:1px solid var(--border);font-size:12px;font-weight:700}
+    .section{padding:12px 14px}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:12px}
+    .row{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+    .row::-webkit-scrollbar{display:none}
+    .story{min-width:68px;text-align:center;cursor:pointer;flex-shrink:0}
+    .ring{width:56px;height:56px;margin:0 auto 5px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;font-weight:800}
+    .story span{font-size:11px;color:var(--muted);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .chip{padding:6px 13px;border-radius:999px;background:var(--card2);color:var(--muted);border:1px solid var(--border);font-size:12px;font-weight:700;white-space:nowrap}
+    

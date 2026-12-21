@@ -5,132 +5,69 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>برولي</title>
   <style>
-    body{margin:0;background:#000;color:#fff;font-family:system-ui,sans-serif;padding:16px;text-align:center}
-    .box{max-width:420px;margin:28px auto;background:#121216;border:1px solid #2b2b34;border-radius:14px;padding:20px}
-    input,button{width:100%;padding:12px;margin-top:10px;border-radius:10px;border:1px solid #333;font-size:14px;box-sizing:border-box;font-family:inherit}
-    input{background:#000;color:#fff}
-    button{background:#e50914;color:#fff;border:0;font-weight:700;cursor:pointer}
-    .sec{background:#1f1f27;border:1px solid #333}
-    .hidden{display:none!important}
-    .badge{display:inline-block;margin-top:8px;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:700;background:#3a080d;color:#fecaca;border:1px solid #e50914}
-    .admin-panel{margin-top:16px;padding:14px;border-radius:12px;background:#180709;border:1px solid #e50914;text-align:right}
-    .admin-panel h3{margin:0 0 8px;color:#e50914;font-size:15px}
-    .stat{font-size:13px;color:#cbd5e1;margin-bottom:8px}
-    .row{display:flex;gap:8px;margin-top:8px}
-    .row button{margin-top:0;font-size:13px;padding:10px}
+    body { margin: 0; background: #000; color: #fff; font-family: system-ui, sans-serif; padding: 16px; text-align: center; }
+    .box { max-width: 400px; margin: 30px auto; background: #121216; border: 1px solid #333; border-radius: 14px; padding: 20px; }
+    input, button { width: 100%; padding: 12px; margin-top: 10px; border-radius: 10px; border: 1px solid #333; font-size: 15px; box-sizing: border-box; }
+    input { background: #000; color: #fff; }
+    button { background: #e50914; color: #fff; border: 0; font-weight: bold; }
+    .sec { background: #222; }
+    .hidden { display: none; }
+    .admin { margin-top: 16px; padding: 12px; border: 1px solid #e50914; border-radius: 10px; background: #1c0507; text-align: right; }
   </style>
 </head>
 <body>
+
   <div id="loginBox" class="box">
     <h2 style="color:#e50914;margin:0">برولي</h2>
     <input id="em" type="email" placeholder="البريد الإلكتروني" />
     <input id="pw" type="password" placeholder="كلمة المرور" />
-    <button onclick="login()">تسجيل الدخول</button>
-    <p id="st" style="color:#4ade80;font-size:13px;margin:10px 0 0">جاهز</p>
+    <button id="btnIn" type="button">تسجيل الدخول</button>
+    <p id="msg" style="color:#4ade80;font-size:13px">جاهز</p>
   </div>
 
   <div id="homeBox" class="box hidden">
     <h2 style="color:#e50914;margin:0">أهلاً بك في برولي</h2>
-    <p id="user" style="margin:8px 0 4px;font-size:14px"></p>
-    <div id="ownerBadge" class="badge hidden">صاحب التطبيق • أدمن</div>
-
-    <!-- لوحة الأدمن وصاحب التطبيق (تظهر لك فقط) -->
-    <div id="adminPanel" class="admin-panel hidden">
-      <h3>لوحة تحكم صاحب التطبيق</h3>
-      <div id="stats" class="stat">الأعضاء المسجلون محلياً: 0 • المحظورون: 0</div>
-      <input id="banEmail" type="email" placeholder="اكتب إيميل عضو لحظره أو فك حظره..." />
-      <div class="row">
-        <button onclick="banUser()">حظر العضو</button>
-        <button class="sec" onclick="unbanUser()">فك الحظر</button>
-      </div>
-      <button class="sec" onclick="clearData()" style="margin-top:10px">تصفير قائمة المحظورين</button>
-      <p id="adminMsg" style="font-size:12px;color:#4ade80;margin:8px 0 0"></p>
+    <p id="who"></p>
+    <div id="adminBox" class="admin hidden">
+      <strong style="color:#e50914">لوحة تحكم صاحب التطبيق (أدمن)</strong>
+      <p style="font-size:13px;color:#ccc;margin:8px 0 0">أنت داخل بصلاحيات صاحب التطبيق الكاملة.</p>
     </div>
-
-    <button class="sec" onclick="logout()" style="margin-top:14px">خروج</button>
+    <button id="btnOut" class="sec" type="button">خروج</button>
   </div>
 
   <script>
-    var OWNER_EMAIL = "opop66202@gmail.com";
+    var btnIn = document.getElementById("btnIn");
+    var btnOut = document.getElementById("btnOut");
+    var msg = document.getElementById("msg");
 
-    function getList(key) {
-      try { return JSON.parse(localStorage.getItem(key) || "[]"); } catch (e) { return []; }
-    }
-    function setList(key, val) {
-      try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
-    }
-
-    function updateStats() {
-      var users = getList("broly_users");
-      var banned = getList("broly_banned");
-      document.getElementById("stats").textContent =
-        "الأعضاء المسجلون محلياً: " + users.length + " • المحظورون: " + banned.length;
-    }
-
-    function login() {
+    btnIn.addEventListener("click", function () {
       var e = document.getElementById("em").value.trim().toLowerCase();
       var p = document.getElementById("pw").value;
-      var st = document.getElementById("st");
 
-      if (!e || e.indexOf("@") === -1) { st.style.color = "#f87171"; st.textContent = "اكتب بريد إلكتروني صحيح"; return; }
-      if (p.length < 4) { st.style.color = "#f87171"; st.textContent = "اكتب كلمة المرور (4 أحرف على الأقل)"; return; }
-
-      var isOwner = (e === OWNER_EMAIL.toLowerCase());
-      var banned = getList("broly_banned");
-      if (!isOwner && banned.indexOf(e) !== -1) {
-        st.style.color = "#f87171";
-        st.textContent = "هذا الحساب محظور من صاحب التطبيق";
+      if (e === "" || p === "") {
+        msg.style.color = "#f87171";
+        msg.textContent = "اكتب الإيميل والباسورد";
         return;
       }
 
-      var users = getList("broly_users");
-      if (users.indexOf(e) === -1) { users.push(e); setList("broly_users", users); }
-
-      document.getElementById("user").textContent = "الحساب: " + e;
-      document.getElementById("ownerBadge").classList.toggle("hidden", !isOwner);
-      document.getElementById("adminPanel").classList.toggle("hidden", !isOwner);
-      if (isOwner) updateStats();
+      document.getElementById("who").textContent = "تم الدخول بـ: " + e;
+      if (e === "opop66202@gmail.com") {
+        document.getElementById("adminBox").classList.remove("hidden");
+      } else {
+        document.getElementById("adminBox").classList.add("hidden");
+      }
 
       document.getElementById("loginBox").classList.add("hidden");
       document.getElementById("homeBox").classList.remove("hidden");
-      st.textContent = "جاهز";
-    }
+    });
 
-    function banUser() {
-      var b = document.getElementById("banEmail").value.trim().toLowerCase();
-      var msg = document.getElementById("adminMsg");
-      if (!b) return;
-      if (b === OWNER_EMAIL.toLowerCase()) { msg.style.color = "#f87171"; msg.textContent = "لا يمكن حظر صاحب التطبيق"; return; }
-      var banned = getList("broly_banned");
-      if (banned.indexOf(b) === -1) { banned.push(b); setList("broly_banned", banned); }
-      document.getElementById("banEmail").value = "";
-      msg.style.color = "#4ade80";
-      msg.textContent = "تم حظر: " + b;
-      updateStats();
-    }
-
-    function unbanUser() {
-      var b = document.getElementById("banEmail").value.trim().toLowerCase();
-      var msg = document.getElementById("adminMsg");
-      if (!b) return;
-      var banned = getList("broly_banned").filter(function (x) { return x !== b; });
-      setList("broly_banned", banned);
-      document.getElementById("banEmail").value = "";
-      msg.style.color = "#4ade80";
-      msg.textContent = "تم فك حظر: " + b;
-      updateStats();
-    }
-
-    function clearData() {
-      setList("broly_banned", []);
-      document.getElementById("adminMsg").textContent = "تم تصفير قائمة المحظورين";
-      updateStats();
-    }
-
-    function logout() {
+    btnOut.addEventListener("click", function () {
       document.getElementById("homeBox").classList.add("hidden");
       document.getElementById("loginBox").classList.remove("hidden");
-    }
+      msg.style.color = "#4ade80";
+      msg.textContent = "تم تسجيل الخروج";
+    });
   </script>
+
 </body>
 </html>

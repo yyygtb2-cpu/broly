@@ -3,63 +3,193 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#e50914" />
   <title>برولي التواصل</title>
   <style>
-    body{margin:0;background:#000;color:#fff;font-family:system-ui,sans-serif;padding:16px}
-    .box{max-width:420px;margin:40px auto;background:#121216;border:1px solid #2a2a32;border-radius:14px;padding:20px;text-align:center}
-    h1{color:#e50914;margin:0 0 12px}
-    button{width:100%;padding:12px;margin-top:10px;border:0;border-radius:10px;background:#e50914;color:#fff;font-weight:700;font-size:15px}
-    .sec{background:#22222a}
-    .hidden{display:none}
-    .card{background:#18181f;border:1px solid #2a2a32;border-radius:10px;padding:12px;margin-top:12px;text-align:right}
-    .nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:14px}
-    .nav button{margin:0;padding:10px 4px;font-size:12px;background:#22222a}
+    :root{--bg:#000;--card:#121216;--card2:#1a1a20;--border:#26262e;--red:#e50914;--text:#fff;--muted:#9ca3af;--green:#22c55e}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+    .hidden{display:none!important}
+
+    /* شاشة الدخول */
+    .center{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}
+    .box{width:100%;max-width:390px;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;text-align:center}
+    .brand{font-size:28px;font-weight:900;color:var(--red);margin-bottom:6px}
+    .sub{color:var(--muted);font-size:13px;margin-bottom:14px}
+    input,textarea,select{width:100%;padding:11px 12px;margin-top:8px;border-radius:10px;border:1px solid var(--border);background:#09090b;color:var(--text);font-size:14px;font-family:inherit;outline:none}
+    input:focus,textarea:focus,select:focus{border-color:var(--red)}
+    button{font-family:inherit;cursor:pointer;border:none}
+    .btn{width:100%;padding:12px;margin-top:10px;border-radius:10px;background:var(--red);color:#fff;font-weight:700;font-size:15px}
+    .sec{background:var(--card2);border:1px solid var(--border)}
+    #status{margin-top:10px;font-size:12.5px;color:#4ade80}
+
+    /* التطبيق */
+    .app{max-width:540px;margin:0 auto;min-height:100vh;padding-bottom:68px;border-left:1px solid var(--border);border-right:1px solid var(--border)}
+    header{position:sticky;top:0;background:#0d0d10;border-bottom:1px solid var(--border);padding:12px 14px;display:flex;justify-content:space-between;align-items:center;z-index:20}
+    .logout{padding:6px 12px;border-radius:8px;background:var(--card2);color:#fff;border:1px solid var(--border);font-size:12px;font-weight:700}
+    .section{padding:12px 14px}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:12px}
+    .row{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+    .row::-webkit-scrollbar{display:none}
+    .story{min-width:66px;text-align:center;cursor:pointer;flex-shrink:0}
+    .ring{width:54px;height:54px;margin:0 auto 5px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;font-weight:800}
+    .story span{font-size:11px;color:var(--muted);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .chip{padding:6px 13px;border-radius:999px;background:var(--card2);color:var(--muted);border:1px solid var(--border);font-size:12px;font-weight:700;white-space:nowrap}
+    .chip.active{background:var(--red);color:#fff;border-color:var(--red)}
+
+    /* منشورات فيسبوك */
+    .user-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+    .user-info{display:flex;align-items:center;gap:10px}
+    .avatar{width:38px;height:38px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;font-weight:800;position:relative;flex-shrink:0}
+    .dot{position:absolute;bottom:0;left:0;width:10px;height:10px;border-radius:50%;border:2px solid var(--card);background:var(--muted)}
+    .dot.on{background:var(--green)}
+    .post-text{font-size:15px;line-height:1.65;margin:8px 0;white-space:pre-wrap}
+    .quote-box{background:linear-gradient(135deg,#2b060a,#121216);border-right:4px solid var(--red);border-radius:10px;padding:18px 14px;margin:8px 0;font-size:17px;font-weight:700;text-align:center;line-height:1.6}
+    .post-img{width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:8px 0;background:#000}
+    .media-vid{width:100%;max-height:380px;border-radius:10px;background:#000;margin:8px 0;object-fit:cover}
+    .media-frame{width:100%;aspect-ratio:9/14;max-height:380px;border:none;border-radius:10px;background:#000;margin:8px 0}
+    .actions{display:flex;gap:8px;border-top:1px solid var(--border);padding-top:8px;margin-top:6px}
+    .act{flex:1;padding:7px;border-radius:8px;background:transparent;color:var(--muted);font-size:13px;font-weight:700}
+    .act.liked{color:var(--red)}
+    .inline{display:flex;gap:8px;margin-top:8px}
+    .inline input,.inline select{margin-top:0;flex:1;padding:9px 11px}
+    .inline button{padding:0 16px;border-radius:10px;background:var(--red);color:#fff;font-weight:700}
+    .comment{background:var(--card2);padding:7px 10px;border-radius:8px;font-size:12.5px;margin-top:6px}
+    .file-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+    .file-lbl{display:block;text-align:center;padding:9px 8px;background:var(--card2);border:1px dashed var(--border);border-radius:10px;font-size:12px;color:var(--muted);cursor:pointer}
+    .file-lbl input{display:none}
+    .badge{font-size:11px;padding:2px 8px;border-radius:999px;background:var(--card2);color:var(--muted)}
+
+    /* تيك توك */
+    .reel{background:#150608;border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:12px}
+    .reel-txt{font-size:17px;font-weight:800;text-align:center;padding:8px 4px}
+    .reel-foot{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:8px}
+
+    /* واتساب وماسنجر */
+    .list-row{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--border);gap:10px}
+    .list-row:last-child{border-bottom:none}
+    .pill{padding:6px 12px;border-radius:8px;background:var(--red);color:#fff;font-size:12px;font-weight:700}
+    .pill.out{background:var(--card2);border:1px solid var(--border)}
+    .msgs{max-height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:8px 0}
+    .bub{max-width:78%;padding:9px 12px;border-radius:12px;font-size:13.5px}
+    .bub.me{align-self:flex-start;background:var(--red)}
+    .bub.other{align-self:flex-end;background:var(--card2)}
+
+    /* تنقل سفلي */
+    .nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:540px;background:#0d0d10;border-top:1px solid var(--border);display:flex;z-index:20}
+    .nav button{flex:1;padding:11px 4px;background:transparent;color:var(--muted);font-size:11.5px;font-weight:700}
+    .nav button.active{color:var(--red);border-top:2px solid var(--red)}
   </style>
 </head>
 <body>
-  <div id="loginScreen" class="box">
-    <h1>برولي التواصل</h1>
-    <p id="status">اختبار نهائي — لو الزرار مشتغلش يبقى المشكلة في النشر/الكاش</p>
-    <button id="enterBtn" type="button">دخول فوري للأعضاء</button>
+  <!-- شاشة الدخول -->
+  <div id="loginScreen" class="center">
+    <div class="box">
+      <div class="brand">برولي التواصل</div>
+      <div class="sub">فيسبوك • تيك توك • واتساب • ماسنجر</div>
+      <input id="userNameInput" type="text" placeholder="اكتب اسمك (مثال: برولي)" />
+      <button id="enterBtn" class="btn" type="button">دخول فوري للأعضاء</button>
+      <div id="status">JS شغال — جاهز للدخول</div>
+    </div>
   </div>
 
-  <div id="appScreen" class="box hidden" style="max-width:540px">
-    <div style="display:flex;justify-content:space-between;align-items:center">
-      <strong style="color:#e50914">برولي التواصل</strong>
-      <button id="outBtn" class="sec" type="button" style="width:auto;padding:6px 12px;margin:0">خروج</button>
-    </div>
+  <!-- واجهة التطبيق -->
+  <div id="appScreen" class="app hidden">
+    <header>
+      <div class="brand" style="font-size:19px;margin:0">برولي التواصل</div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <span id="who" style="font-size:12px;color:var(--muted)"></span>
+        <button id="outBtn" class="logout" type="button">خروج</button>
+      </div>
+    </header>
 
-    <div class="nav">
-      <button data-t="fb" type="button">فيسبوك</button>
+    <!-- فيسبوك -->
+    <section id="p-fb" class="section">
+      <div class="card"><div class="row" id="storiesRow"></div></div>
+
+      <div class="card">
+        <textarea id="postInput" rows="2" placeholder="اكتب منشوراً أو مقولة للأعضاء..."></textarea>
+        <input id="postMediaUrl" type="url" placeholder="رابط صورة أو فيديو (YouTube / MP4) — اختياري" />
+        <div class="file-row">
+          <label class="file-lbl">📷 اختر صورة<input id="postImgFile" type="file" accept="image/*" /></label>
+          <label class="file-lbl">🎥 اختر فيديو<input id="postVidFile" type="file" accept="video/*" /></label>
+        </div>
+        <div id="pickedInfo" style="font-size:11.5px;color:var(--green);margin-top:6px"></div>
+        <div class="inline">
+          <select id="postType">
+            <option value="منشور">منشور عادي</option>
+            <option value="مقولة">مقولة مميزة</option>
+            <option value="مهرجانات">مهرجانات</option>
+            <option value="أخبار">أخبار</option>
+          </select>
+          <button id="publishBtn" type="button">نشر</button>
+        </div>
+      </div>
+
+      <div class="row" style="margin-bottom:12px" id="filtersRow">
+        <button class="chip active" data-f="الكل" type="button">الكل</button>
+        <button class="chip" data-f="مقولة" type="button">مقولات</button>
+        <button class="chip" data-f="صورة" type="button">صور</button>
+        <button class="chip" data-f="فيديو" type="button">فيديوهات</button>
+        <button class="chip" data-f="مهرجانات" type="button">مهرجانات</button>
+      </div>
+
+      <div id="feedList"></div>
+    </section>
+
+    <!-- تيك توك -->
+    <section id="p-tt" class="section hidden">
+      <div class="card">
+        <input id="reelInput" type="text" placeholder="عنوان أو فكرة الفيديو..." />
+        <input id="reelUrlInput" type="url" placeholder="رابط فيديو (YouTube / Shorts أو MP4) — اختياري" />
+        <div class="inline">
+          <label class="file-lbl" style="flex:1;margin:0">🎥 رفع فيديو من الجهاز<input id="reelFileInput" type="file" accept="video/*" /></label>
+          <button id="addReelBtn" type="button">إضافة</button>
+        </div>
+      </div>
+      <div id="reelsList"></div>
+    </section>
+
+    <!-- واتساب -->
+    <section id="p-wa" class="section hidden">
+      <div id="waListView" class="card">
+        <strong style="display:block;margin-bottom:8px">دردشات واتساب</strong>
+        <div id="chatsList"></div>
+      </div>
+      <div id="waRoomView" class="card hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:8px">
+          <strong id="roomTitle">محادثة</strong>
+          <button id="backRoomBtn" class="logout" type="button">رجوع</button>
+        </div>
+        <div id="msgsArea" class="msgs"></div>
+        <div class="inline">
+          <input id="msgInput" type="text" placeholder="اكتب رسالتك..." />
+          <button id="sendMsgBtn" type="button">إرسال</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ماسنجر -->
+    <section id="p-ms" class="section hidden">
+      <div class="card"><strong style="display:block;margin-bottom:8px">المتصلون الآن</strong><div class="row" id="onlineRow"></div></div>
+      <div class="card">
+        <strong style="display:block;margin-bottom:8px">المجموعات</strong>
+        <div class="inline" style="margin-top:0;margin-bottom:8px">
+          <input id="groupInput" type="text" placeholder="اسم مجموعة جديدة..." />
+          <button id="addGroupBtn" type="button">إنشاء</button>
+        </div>
+        <div id="groupsList"></div>
+      </div>
+      <div class="card">
+        <strong style="display:block;margin-bottom:8px">قائمة الأعضاء</strong>
+        <input id="memberSearchBox" type="search" placeholder="ابحث عن عضو..." style="margin:0 0 8px" />
+        <div id="membersList"></div>
+      </div>
+    </section>
+
+    <nav class="nav">
+      <button class="active" data-t="fb" type="button">فيسبوك</button>
       <button data-t="tt" type="button">تيك توك</button>
       <button data-t="wa" type="button">واتساب</button>
-      <button data-t="ms" type="button">ماسنجر</button>
-    </div>
-
-    <div id="p-fb" class="card">منشورات وحالات شغالة.</div>
-    <div id="p-tt" class="card hidden">ريلز وفيديوهات جاهزة.</div>
-    <div id="p-wa" class="card hidden">دردشات واتساب جاهزة.</div>
-    <div id="p-ms" class="card hidden">ماسنجر والمجموعات جاهزة.</div>
-  </div>
-
-  <script>
-    document.getElementById("status").textContent = "JS شغال — اضغط دخول فوري للأعضاء";
-    document.getElementById("enterBtn").onclick = function () {
-      document.getElementById("loginScreen").classList.add("hidden");
-      document.getElementById("appScreen").classList.remove("hidden");
-    };
-    document.getElementById("outBtn").onclick = function () {
-      document.getElementById("appScreen").classList.add("hidden");
-      document.getElementById("loginScreen").classList.remove("hidden");
-    };
-    document.querySelectorAll("[data-t]").forEach(function (b) {
-      b.onclick = function () {
-        ["fb", "tt", "wa", "ms"].forEach(function (k) {
-          document.getElementById("p-" + k).classList.add("hidden");
-        });
-        document.getElementById("p-" + b.dataset.t).classList.remove("hidden");
-      };
-    });
-  </script>
-</body>
-</html>
+      <button data-t="ms" type="button
+        

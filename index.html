@@ -10,8 +10,6 @@
     *{box-sizing:border-box;margin:0;padding:0}
     body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
     .hidden{display:none!important}
-
-    /* شاشة الدخول بالبريد الإلكتروني */
     .center{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}
     .box{width:100%;max-width:390px;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;text-align:center}
     .brand{font-size:26px;font-weight:900;color:var(--red);margin-bottom:6px}
@@ -22,26 +20,24 @@
     .btn{width:100%;padding:12px;margin-top:10px;border-radius:10px;background:var(--red);color:#fff;font-weight:700;font-size:14px}
     .sec{background:var(--card2);border:1px solid var(--border)}
     #authMsg{margin-top:12px;font-size:12.5px;color:#4ade80;min-height:20px;word-break:break-word}
-
-    /* صفحة فيسبوك */
-    .app{max-width:540px;margin:0 auto;min-height:100vh;padding-bottom:32px;border-left:1px solid var(--border);border-right:1px solid var(--border)}
-    header{position:sticky;top:0;background:#0d0d10;border-bottom:1px solid var(--border);padding:12px 14px;display:flex;justify-content:space-between;align-items:center;z-index:20}
-    .logout{padding:6px 12px;border-radius:8px;background:var(--card2);color:#fff;border:1px solid var(--border);font-size:12px;font-weight:700}
+    .app{max-width:540px;margin:0 auto;min-height:100vh;padding-bottom:36px;border-left:1px solid var(--border);border-right:1px solid var(--border)}
+    header{position:sticky;top:0;background:#0d0d10;border-bottom:1px solid var(--border);padding:12px 14px;display:flex;justify-content:space-between;align-items:center;z-index:20;gap:8px}
+    .hdr-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+    .logout{padding:6px 11px;border-radius:8px;background:var(--card2);color:#fff;border:1px solid var(--border);font-size:12px;font-weight:700}
+    .admin-btn{background:#3a080d;border-color:var(--red);color:#fecaca}
     .section{padding:12px 14px}
     .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:12px}
-
-    /* الحالات */
+    .admin-card{border-color:var(--red);background:#160709}
     .row{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
     .row::-webkit-scrollbar{display:none}
     .story{min-width:66px;text-align:center;cursor:pointer;flex-shrink:0}
     .ring{width:54px;height:54px;margin:0 auto 5px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;font-weight:800}
     .story span{font-size:11px;color:var(--muted);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-
-    /* المنشورات */
-    .user-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+    .user-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;gap:8px}
     .user-info{display:flex;align-items:center;gap:10px}
     .avatar{width:38px;height:38px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0}
-    .badge{font-size:11px;padding:2px 8px;border-radius:999px;background:var(--card2);color:var(--muted)}
+    .badge{font-size:11px;padding:2px 8px;border-radius:999px;background:var(--card2);color:var(--muted);margin-left:4px}
+    .badge.pin{background:#3a080d;color:#fecaca}
     .post-text{font-size:15px;line-height:1.65;margin:8px 0;white-space:pre-wrap}
     .quote-box{background:linear-gradient(135deg,#2b060a,#121216);border-right:4px solid var(--red);border-radius:10px;padding:18px 14px;margin:8px 0;font-size:17px;font-weight:700;text-align:center;line-height:1.6}
     .post-img{width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin:8px 0;background:#000}
@@ -59,11 +55,13 @@
     .act{flex:1;padding:7px;border-radius:8px;background:transparent;color:var(--muted);font-size:13px;font-weight:700}
     .act.liked{color:var(--red)}
     .pill{padding:5px 10px;border-radius:8px;background:var(--card2);color:#fff;border:1px solid var(--border);font-size:12px;font-weight:700}
+    .pill.danger{background:#3f0d12;border-color:#7f1d1d}
     .comment{background:var(--card2);padding:7px 10px;border-radius:8px;font-size:12.5px;margin-top:6px}
+    .list-row{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);gap:8px;font-size:13px}
+    .list-row:last-child{border-bottom:none}
   </style>
 </head>
 <body>
-  <!-- تسجيل الدخول بالبريد الإلكتروني -->
   <div id="authView" class="center">
     <div class="box">
       <div class="brand">برولي</div>
@@ -76,15 +74,35 @@
     </div>
   </div>
 
-  <!-- واجهة فيسبوك -->
   <div id="appView" class="app hidden">
     <header>
       <div class="brand" style="font-size:20px;margin:0">برولي</div>
-      <div style="display:flex;gap:8px;align-items:center">
+      <div class="hdr-actions">
         <span id="who" style="font-size:12px;color:var(--muted)"></span>
+        <button id="adminBtn" class="logout admin-btn hidden" type="button">لوحة التحكم</button>
         <button id="logoutBtn" class="logout" type="button">خروج</button>
       </div>
     </header>
+
+    <section id="adminPanel" class="section hidden" style="padding-bottom:0">
+      <div class="card admin-card">
+        <div class="user-row">
+          <strong style="color:var(--red)">لوحة تحكم الأدمن</strong>
+          <button id="closeAdminBtn" class="logout" type="button">إغلاق</button>
+        </div>
+        <div id="adminStats" style="font-size:12.5px;color:var(--muted);margin-bottom:10px"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+          <button id="resetDemoBtn" class="pill" type="button">إعادة ضبط المنشورات</button>
+          <button id="clearPostsBtn" class="pill danger" type="button">مسح كل المنشورات</button>
+          <button id="clearStoriesBtn" class="pill danger" type="button">مسح الحالات</button>
+        </div>
+        <div class="inline" style="margin-top:0">
+          <input id="banInput" type="text" placeholder="حظر بريد أو اسم عضو..." />
+          <button id="banBtn" type="button">حظر</button>
+        </div>
+        <div id="bannedList" style="margin-top:8px"></div>
+      </div>
+    </section>
 
     <section class="section">
       <div class="card"><div class="row" id="storiesRow"></div></div>
@@ -121,29 +139,44 @@
   </div>
 
   <script>
+    const ADMIN_EMAIL = "opop66202@gmail.com";
     const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
     const authMsg = document.getElementById("authMsg");
     const setAuthMsg = (t, err = false) => { authMsg.textContent = t; authMsg.style.color = err ? "#f87171" : "#4ade80"; };
 
     const mem = {};
-    const readS = (k, f) => { try { const v = JSON.parse(localStorage.getItem(k) || "null"); return Array.isArray(v) && v.length ? v : f; } catch { return mem[k] || f; } };
+    const readS = (k, f) => { try { const v = JSON.parse(localStorage.getItem(k) || "null"); return Array.isArray(v) ? v : f; } catch { return mem[k] || f; } };
     const writeS = (k, v) => { mem[k] = v; try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 
-    let currentUser = "عضو";
-    let activeFilter = "الكل";
-    let fbAuth = null;
-    let fbInstance = null;
-
+    let currentEmail = "", currentUser = "عضو", activeFilter = "الكل", fbAuth = null, fbInstance = null;
     let stories = readS("fb_only_st", [{ author: "الإدارة", text: "أهلاً بكم في صفحة برولي" }]);
     let posts = readS("fb_only_po", [
-      { id: 1, author: "الإدارة", type: "مقولة", text: "الثبات في وقت الضغط هو اللي بيصنع الفرق.", img: "", vid: "", likes: 4, liked: false, comments: [] }
+      { id: 1, author: "الإدارة", type: "مقولة", text: "الثبات في وقت الضغط هو اللي بيصنع الفرق.", img: "", vid: "", pinned: true, likes: 4, liked: false, comments: [] }
     ]);
+    let banned = readS("fb_only_ban", []);
 
-    const savePosts = () => { writeS("fb_only_st", stories); writeS("fb_only_po", posts); };
+    const isAdmin = (em = currentEmail) => (em || "").trim().toLowerCase() === ADMIN_EMAIL.toLowerCase();
+    const isBanned = (em = currentEmail, name = currentUser) => {
+      const checks = [em, name].map(x => (x || "").trim().toLowerCase()).filter(Boolean);
+      return banned.some(b => checks.includes(b.toLowerCase()));
+    };
+
+    const saveAll = () => {
+      writeS("fb_only_st", stories);
+      writeS("fb_only_po", posts);
+      writeS("fb_only_ban", banned);
+    };
 
     function openFeed(email) {
-      currentUser = (email || "عضو").split("@")[0];
-      document.getElementById("who").textContent = currentUser;
+      currentEmail = (email || "").trim();
+      currentUser = (currentEmail || "عضو").split("@")[0];
+      if (isBanned(currentEmail, currentUser) && !isAdmin(currentEmail)) {
+        setAuthMsg("هذا الحساب محظور من الإدارة.", true);
+        return;
+      }
+      document.getElementById("who").textContent = isAdmin() ? currentUser + " (أدمن)" : currentUser;
+      document.getElementById("adminBtn").classList.toggle("hidden", !isAdmin());
+      if (!isAdmin()) document.getElementById("adminPanel").classList.add("hidden");
       document.getElementById("authView").classList.add("hidden");
       document.getElementById("appView").classList.remove("hidden");
       renderAll();
@@ -161,12 +194,12 @@
       return `<video class="media-vid" src="${esc(url)}" controls playsinline preload="metadata"></video>`;
     }
 
-    // تسجيل الدخول / إنشاء حساب بالبريد الإلكتروني
     async function handleAuth(isSignup) {
       const email = document.getElementById("emailInput").value.trim();
       const pass = document.getElementById("passInput").value;
       if (!email || !email.includes("@")) return setAuthMsg("اكتب بريد إلكتروني صحيح.", true);
       if (!pass || pass.length < 6) return setAuthMsg("كلمة المرور يجب أن تكون 6 أحرف على الأقل.", true);
+      if (isBanned(email, email.split("@")[0]) && !isAdmin(email)) return setAuthMsg("هذا الحساب محظور من الإدارة.", true);
 
       if (fbAuth && fbInstance) {
         setAuthMsg(isSignup ? "جاري إنشاء الحساب..." : "جاري تسجيل الدخول...");
@@ -177,11 +210,9 @@
           openFeed(res.user.email || email);
           return;
         } catch (err) {
-          // لو Firebase مرفوض بسبب الشبكة أو الإعدادات، نسمح بالدخول بالبريد محلياً مع إظهار السبب
-          setAuthMsg("تنبيه Firebase: " + (err.code || err.message) + " — تم الدخول بالبريد محلياً", true);
+          setAuthMsg("تنبيه Firebase: " + (err.code || err.message) + " — تم الدخول محلياً", true);
         }
       }
-
       try { localStorage.setItem("fb_only_email", email); } catch {}
       openFeed(email);
     }
@@ -193,6 +224,37 @@
       try { localStorage.removeItem("fb_only_email"); } catch {}
       document.getElementById("appView").classList.add("hidden");
       document.getElementById("authView").classList.remove("hidden");
+    };
+
+    // لوحة التحكم
+    const adminPanel = document.getElementById("adminPanel");
+    function renderAdmin() {
+      if (!isAdmin()) return;
+      const totalComments = posts.reduce((acc, p) => acc + (p.comments?.length || 0), 0);
+      document.getElementById("adminStats").textContent =
+        `المنشورات: ${posts.length} • الحالات: ${stories.length} • التعليقات: ${totalComments} • المحظورون: ${banned.length}`;
+      document.getElementById("bannedList").innerHTML = banned.map(b =>
+        `<div class="list-row"><span>${esc(b)}</span><button class="pill" data-unban="${esc(b)}">فك الحظر</button></div>`
+      ).join("") || `<div style="font-size:12px;color:var(--muted)">لا يوجد محظورون.</div>`;
+      document.querySelectorAll("[data-unban]").forEach(btn => btn.onclick = () => {
+        banned = banned.filter(x => x !== btn.dataset.unban);
+        saveAll(); renderAdmin();
+      });
+    }
+    document.getElementById("adminBtn").onclick = () => { adminPanel.classList.toggle("hidden"); renderAdmin(); };
+    document.getElementById("closeAdminBtn").onclick = () => adminPanel.classList.add("hidden");
+    document.getElementById("resetDemoBtn").onclick = () => {
+      posts = [{ id: 1, author: "الإدارة", type: "مقولة", text: "الثبات في وقت الضغط هو اللي بيصنع الفرق.", img: "", vid: "", pinned: true, likes: 4, liked: false, comments: [] }];
+      saveAll(); renderFeed(); renderAdmin();
+    };
+    document.getElementById("clearPostsBtn").onclick = () => { posts = []; saveAll(); renderFeed(); renderAdmin(); };
+    document.getElementById("clearStoriesBtn").onclick = () => { stories = []; saveAll(); renderStories(); renderAdmin(); };
+    document.getElementById("banBtn").onclick = () => {
+      const inp = document.getElementById("banInput");
+      const val = inp.value.trim();
+      if (!val) return;
+      if (!banned.includes(val)) banned.unshift(val);
+      inp.value = ""; saveAll(); renderAdmin();
     };
 
     // نشر المنشورات
@@ -222,14 +284,13 @@
       if (vidF) vid = URL.createObjectURL(vidF);
       else if (url && !img) vid = url;
 
-      posts.unshift({ id: Date.now(), author: currentUser, type, text, img, vid, likes: 0, liked: false, comments: [] });
+      posts.unshift({ id: Date.now(), author: currentUser, type, text, img, vid, pinned: false, likes: 0, liked: false, comments: [] });
       document.getElementById("postInput").value = "";
       document.getElementById("postMediaUrl").value = "";
       pImgFile.value = ""; pVidFile.value = ""; pickedInfo.textContent = "";
       activeFilter = "الكل";
       document.querySelectorAll("#filtersRow .chip").forEach(x => x.classList.toggle("active", x.dataset.f === "الكل"));
-      savePosts();
-      renderFeed();
+      saveAll(); renderFeed(); renderAdmin();
     };
 
     document.querySelectorAll("#filtersRow .chip").forEach(ch => {
@@ -241,8 +302,22 @@
       };
     });
 
+    function renderStories() {
+      const sr = document.getElementById("storiesRow");
+      sr.innerHTML = `<div class="story" id="addStory"><div class="ring">+</div><span>حالتك</span></div>` +
+        stories.map(s => `<div class="story" data-s="${esc(s.author)}::${esc(s.text)}"><div class="ring">${esc(s.author.charAt(0))}</div><span>${esc(s.author)}</span></div>`).join("");
+      document.getElementById("addStory").onclick = () => {
+        const t = prompt("اكتب حالتك:"); if (!t || !t.trim()) return;
+        stories.unshift({ author: currentUser, text: t.trim() }); saveAll(); renderStories(); renderAdmin();
+      };
+      sr.querySelectorAll("[data-s]").forEach(el => el.onclick = () => {
+        const [a, ...r] = el.dataset.s.split("::"); alert(`${a}:\n\n${r.join("::")}`);
+      });
+    }
+
     function renderFeed() {
-      const list = posts.filter(p => {
+      const sorted = [...posts].sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || b.id - a.id);
+      const list = sorted.filter(p => {
         if (activeFilter === "الكل") return true;
         if (activeFilter === "صورة") return !!p.img;
         if (activeFilter === "فيديو") return !!p.vid;
@@ -256,84 +331,13 @@
               <div>
                 <div style="font-weight:700;font-size:14px">${esc(p.author)}</div>
                 <span class="badge">${esc(p.type)}</span>
+                ${p.pinned ? `<span class="badge pin">مثبّت</span>` : ""}
               </div>
             </div>
-            <button class="pill" data-del="${p.id}">حذف</button>
+            <div style="display:flex;gap:6px">
+              ${isAdmin() ? `<button class="pill" data-pin="${p.id}">${p.pinned ? "إلغاء التثبيت" : "تثبيت"}</button>` : ""}
+              <button class="pill danger" data-del="${p.id}">حذف</button>
+            </div>
           </div>
           ${p.text ? (p.type === "مقولة" ? `<div class="quote-box">“${esc(p.text)}”</div>` : `<div class="post-text">${esc(p.text)}</div>`) : ""}
-          ${p.img ? `<img class="post-img" src="${esc(p.img)}" alt="صورة" />` : ""}
-          ${p.vid ? videoHTML(p.vid) : ""}
-          <div class="actions">
-            <button class="act ${p.liked ? "liked" : ""}" data-like="${p.id}">إعجاب (${p.likes})</button>
-            <button class="act" data-tog="${p.id}">تعليقات (${p.comments.length})</button>
-          </div>
-          <div class="hidden" id="cb-${p.id}">
-            ${p.comments.map(c => `<div class="comment"><strong>${esc(c.author)}:</strong> ${esc(c.text)}</div>`).join("")}
-            <div class="inline"><input id="ci-${p.id}" placeholder="اكتب تعليقاً..." /><button data-csend="${p.id}">إرسال</button></div>
-          </div>
-        </div>
-      `).join("") || `<div class="card" style="text-align:center;color:var(--muted)">لا توجد منشورات.</div>`;
-
-      document.querySelectorAll("[data-like]").forEach(b => b.onclick = () => {
-        const p = posts.find(x => x.id === +b.dataset.like); if (!p) return;
-        p.liked = !p.liked; p.likes += p.liked ? 1 : -1; savePosts(); renderFeed();
-      });
-      document.querySelectorAll("[data-del]").forEach(b => b.onclick = () => {
-        posts = posts.filter(x => x.id !== +b.dataset.del); savePosts(); renderFeed();
-      });
-      document.querySelectorAll("[data-tog]").forEach(b => b.onclick = () => document.getElementById("cb-" + b.dataset.tog).classList.toggle("hidden"));
-      document.querySelectorAll("[data-csend]").forEach(b => b.onclick = () => {
-        const id = +b.dataset.csend, inp = document.getElementById("ci-" + id);
-        if (!inp.value.trim()) return;
-        posts.find(x => x.id === id).comments.push({ author: currentUser, text: inp.value.trim() });
-        savePosts(); renderFeed(); document.getElementById("cb-" + id).classList.remove("hidden");
-      });
-    }
-
-    function renderAll() {
-      const sr = document.getElementById("storiesRow");
-      sr.innerHTML = `<div class="story" id="addStory"><div class="ring">+</div><span>حالتك</span></div>` +
-        stories.map(s => `<div class="story" data-s="${esc(s.author)}::${esc(s.text)}"><div class="ring">${esc(s.author.charAt(0))}</div><span>${esc(s.author)}</span></div>`).join("");
-      document.getElementById("addStory").onclick = () => {
-        const t = prompt("اكتب حالتك:"); if (!t || !t.trim()) return;
-        stories.unshift({ author: currentUser, text: t.trim() }); savePosts(); renderAll();
-      };
-      sr.querySelectorAll("[data-s]").forEach(el => el.onclick = () => {
-        const [a, ...r] = el.dataset.s.split("::"); alert(`${a}:\n\n${r.join("::")}`);
-      });
-      renderFeed();
-    }
-
-    // استرجاع جلسة سابقة إن وجدت
-    try {
-      const savedEmail = localStorage.getItem("fb_only_email");
-      if (savedEmail) openFeed(savedEmail);
-    } catch {}
-  </script>
-
-  <!-- Firebase اختياري في الخلفية بدون تعطيل الواجهة -->
-  <script type="module">
-    try {
-      const [{ initializeApp }, authMod] = await Promise.all([
-        import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"),
-        import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js")
-      ]);
-      const app = initializeApp({
-        apiKey: "AIzaSyC0MIX9UWRhkrb_1W1zahu2I-RdiuRiD6E",
-        authDomain: "broly-6bf42.firebaseapp.com",
-        projectId: "broly-6bf42",
-        appId: "1:754982517566:web:475bcaed291064d95d4a6f"
-      });
-      fbInstance = authMod.getAuth(app);
-      fbAuth = authMod;
-      setAuthMsg("Firebase متصل — جاهز بالبريد الإلكتروني");
-      authMod.onAuthStateChanged(fbInstance, u => {
-        if (u && u.email) {
-          try { localStorage.setItem("fb_only_email", u.email); } catch {}
-          openFeed(u.email);
-        }
-      });
-    } catch {}
-  </script>
-</body>
-</html>
+  

@@ -1,9 +1,13 @@
   <script type="module">
     const msgEl = document.getElementById("msg");
     const setMsg = (t, err = false) => {
+      if (!msgEl) return;
       msgEl.textContent = t;
       msgEl.style.color = err ? "#f87171" : "#4ade80";
     };
+
+    window.addEventListener("error", (e) => setMsg("JS: " + e.message, true));
+    window.addEventListener("unhandledrejection", (e) => setMsg("Promise: " + (e.reason?.message || e.reason), true));
 
     const emailEl = document.getElementById("email");
     const passEl = document.getElementById("password");
@@ -15,15 +19,14 @@
       document.getElementById("who").textContent = currentUser;
       document.getElementById("authView").classList.add("hidden");
       document.getElementById("appView").classList.remove("hidden");
-      renderAll();
+      if (typeof renderAll === "function") renderAll();
     }
 
-    // تشغيل الأزرار فوراً حتى لو Firebase اتأخر
     document.getElementById("loginBtn").onclick = async () => {
       const email = emailEl.value.trim();
       const pass = passEl.value;
       if (!email || !pass) return setMsg("اكتب البريد وكلمة المرور", true);
-      if (!auth || !fbAuthMod) return setMsg("Firebase لم يُحمّل بعد (تحقق من الشبكة/gstatic)", true);
+      if (!auth || !fbAuthMod) return setMsg("Firebase لم يُحمّل بعد", true);
       setMsg("جاري تسجيل الدخول...");
       try {
         await fbAuthMod.signInWithEmailAndPassword(auth, email, pass);
@@ -36,7 +39,7 @@
       const email = emailEl.value.trim();
       const pass = passEl.value;
       if (!email || !pass) return setMsg("اكتب البريد وكلمة المرور", true);
-      if (!auth || !fbAuthMod) return setMsg("Firebase لم يُحمّل بعد (تحقق من الشبكة/gstatic)", true);
+      if (!auth || !fbAuthMod) return setMsg("Firebase لم يُحمّل بعد", true);
       setMsg("جاري إنشاء الحساب...");
       try {
         await fbAuthMod.createUserWithEmailAndPassword(auth, email, pass);
@@ -45,7 +48,6 @@
       }
     };
 
-    // تحميل Firebase بشكل آمن
     (async () => {
       try {
         const [{ initializeApp }, authMod] = await Promise.all([
@@ -73,8 +75,8 @@
 
         document.getElementById("logoutBtn").onclick = () => authMod.signOut(auth);
       } catch (e) {
-        setMsg("تعذر تحميل Firebase من الشبكة: " + (e?.message || e), true);
+        setMsg("تعذر تحميل Firebase: " + (e?.message || e), true);
       }
     })();
   </script>
-  
+

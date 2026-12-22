@@ -1,8 +1,17 @@
 {
-  "name": "برولي",
-  "short_name": "برولي",
+  "name": "برولي ديركت - RAYMOND",
+  "short_name": "برولي ديركت",
+  "description": "تطبيق برولي ديركت RAYMOND للتواصل والمراسلة المباشرة",
   "start_url": "/broly/",
+  "scope": "/broly/",
   "display": "standalone",
   "background_color": "#000000",
-  "theme_color": "#e50914"
+  "theme_color": "#e50914",
+  "icons": [
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
 }

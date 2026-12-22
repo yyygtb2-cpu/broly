@@ -1,21 +1,291 @@
-// Import the functions you need from the SDKs you need
-import { initializeApp } from "firebase/app";
-import { getAnalytics } from "firebase/analytics";
-// TODO: Add SDKs for Firebase products that you want to use
-// https://firebase.google.com/docs/web/setup#available-libraries
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>برولي — تحكم كامل</title>
+  <style>
+    :root{--bg:#000;--card:#121216;--card2:#1b1b22;--border:#2b2b35;--red:#e50914;--text:#fff;--muted:#9ca3af;--green:#22c55e}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding:14px}
+    .hidden{display:none!important}
+    .wrap{max-width:520px;margin:0 auto}
+    .box{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:12px}
+    h2{color:var(--red);font-size:20px;margin-bottom:6px;text-align:center}
+    .sub{color:var(--muted);font-size:13px;text-align:center;margin-bottom:10px}
+    input,textarea,select{width:100%;padding:11px;margin-top:8px;border-radius:10px;border:1px solid var(--border);background:#09090d;color:#fff;font-size:14px;font-family:inherit}
+    button{width:100%;padding:11px;margin-top:8px;border:0;border-radius:10px;background:var(--red);color:#fff;font-weight:700;font-size:14px;cursor:pointer}
+    button.sec{background:var(--card2);border:1px solid var(--border)}
+    button.sm{width:auto;margin-top:0;padding:6px 10px;font-size:12px}
+    .top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+    .badge{background:#35080d;color:#fecaca;border:1px solid var(--red);padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700}
+    .post{background:#0d0d12;border:1px solid var(--border);border-radius:12px;padding:12px;margin-top:10px}
+    .row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+    .quote{border-right:3px solid var(--red);background:#1b070a;padding:12px;border-radius:8px;margin:8px 0;font-weight:700}
+    img,video{width:100%;max-height:340px;border-radius:10px;margin-top:8px;background:#000;object-fit:cover}
+    .list-item{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px}
+    .list-item:last-child{border-bottom:none}
+    .msg{font-size:13px;margin-top:8px;text-align:center;color:var(--green)}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- الدخول -->
+    <div id="loginBox" class="box">
+      <h2>برولي</h2>
+      <div class="sub">دخول الأعضاء وصاحب التطبيق</div>
+      <input id="em" type="email" value="opop66202@gmail.com" placeholder="البريد الإلكتروني" />
+      <input id="pw" type="password" placeholder="كلمة المرور" />
+      <button id="btnIn" type="button">دخول الآن</button>
+      <div id="msg" class="msg">جاهز</div>
+    </div>
 
-// Your web app's Firebase configuration
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
-const firebaseConfig = {
-  apiKey: "AIzaSyC0MIX9UWRhkrb_1W1zahu2I-RdiuRiD6E",
-  authDomain: "broly-6bf42.firebaseapp.com",
-  projectId: "broly-6bf42",
-  storageBucket: "broly-6bf42.firebasestorage.app",
-  messagingSenderId: "754982517566",
-  appId: "1:754982517566:web:475bcaed291064d95d4a6f",
-  measurementId: "G-0SJ8PVQ3RV"
-};
+    <!-- التطبيق بعد الدخول -->
+    <div id="appBox" class="hidden">
+      <div class="box top">
+        <div>
+          <strong style="color:var(--red)">برولي</strong>
+          <div id="who" style="font-size:12px;color:var(--muted)"></div>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+          <span id="ownerBadge" class="badge hidden">متحكم • أدمن</span>
+          <button id="btnToggleAdmin" class="sm hidden" type="button">لوحة التحكم</button>
+          <button id="btnOut" class="sec sm" type="button">خروج</button>
+        </div>
+      </div>
 
-// Initialize Firebase
-const app = initializeApp(firebaseConfig);
-const analytics = getAnalytics(app);
+      <!-- لوحة تحكم المتحكم (الأدمن) -->
+      <div id="adminBox" class="box hidden" style="border-color:var(--red);background:#160608">
+        <div class="row">
+          <strong style="color:var(--red)">لوحة تحكم صاحب التطبيق</strong>
+          <button id="btnCloseAdmin" class="sec sm" type="button">إخفاء</button>
+        </div>
+        <div id="stats" style="font-size:13px;color:var(--muted);margin-bottom:8px"></div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button id="btnResetPosts" class="sec sm" type="button">استعادة منشور افتراضي</button>
+          <button id="btnClearPosts" class="sm" type="button">مسح كل المنشورات</button>
+          <button id="btnWipeAll" class="sec sm" type="button">تصفير كل البيانات</button>
+        </div>
+        <div style="display:flex;gap:6px;margin-top:10px">
+          <input id="banInput" type="email" placeholder="إيميل عضو لحظره..." style="margin-top:0" />
+          <button id="btnBan" class="sm" type="button">حظر</button>
+        </div>
+        <div id="banList" style="margin-top:8px"></div>
+      </div>
+
+      <!-- نشر منشور / مقولة / صورة / فيديو -->
+      <div class="box">
+        <textarea id="postText" rows="2" placeholder="اكتب منشوراً أو مقولة..."></textarea>
+        <input id="postUrl" type="url" placeholder="رابط صورة أو فيديو (MP4) — اختياري" />
+        <select id="postType">
+          <option value="منشور">منشور</option>
+          <option value="مقولة">مقولة</option>
+          <option value="صورة">صورة</option>
+          <option value="فيديو">فيديو</option>
+        </select>
+        <button id="btnPublish" type="button">نشر</button>
+      </div>
+
+      <!-- الخلاصة -->
+      <div id="feed"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var OWNER = "opop66202@gmail.com";
+      var state = {
+        email: "",
+        isOwner: false,
+        posts: [
+          { id: 1, author: "الإدارة", type: "مقولة", text: "الثبات في وقت الضغط هو اللي بيصنع الفرق.", url: "", pinned: true, likes: 1 }
+        ],
+        banned: []
+      };
+
+      function load() {
+        try {
+          var p = JSON.parse(localStorage.getItem("broly_ctrl_posts") || "null");
+          var b = JSON.parse(localStorage.getItem("broly_ctrl_banned") || "null");
+          if (Array.isArray(p)) state.posts = p;
+          if (Array.isArray(b)) state.banned = b;
+        } catch (e) {}
+      }
+      function save() {
+        try {
+          localStorage.setItem("broly_ctrl_posts", JSON.stringify(state.posts));
+          localStorage.setItem("broly_ctrl_banned", JSON.stringify(state.banned));
+        } catch (e) {}
+      }
+      function esc(s) {
+        return String(s || "").replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+      }
+
+      load();
+
+      var loginBox = document.getElementById("loginBox");
+      var appBox = document.getElementById("appBox");
+      var adminBox = document.getElementById("adminBox");
+      var msg = document.getElementById("msg");
+
+      document.getElementById("btnIn").addEventListener("click", function () {
+        var e = (document.getElementById("em").value || "").trim().toLowerCase();
+        var p = document.getElementById("pw").value || "";
+        if (!e || e.indexOf("@") === -1) { msg.style.color = "#f87171"; msg.textContent = "اكتب بريد صحيح"; return; }
+        if (p.length < 1) { msg.style.color = "#f87171"; msg.textContent = "اكتب كلمة المرور"; return; }
+
+        var isOwner = (e === OWNER);
+        if (!isOwner && state.banned.indexOf(e) !== -1) {
+          msg.style.color = "#f87171";
+          msg.textContent = "هذا الحساب محظور من صاحب التطبيق";
+          return;
+        }
+
+        state.email = e;
+        state.isOwner = isOwner;
+        document.getElementById("who").textContent = e;
+        document.getElementById("ownerBadge").classList.toggle("hidden", !isOwner);
+        document.getElementById("btnToggleAdmin").classList.toggle("hidden", !isOwner);
+        adminBox.classList.toggle("hidden", !isOwner);
+
+        loginBox.classList.add("hidden");
+        appBox.classList.remove("hidden");
+        render();
+      });
+
+      document.getElementById("btnOut").addEventListener("click", function () {
+        appBox.classList.add("hidden");
+        loginBox.classList.remove("hidden");
+        msg.style.color = "#4ade80";
+        msg.textContent = "تم الخروج";
+      });
+
+      document.getElementById("btnToggleAdmin").addEventListener("click", function () {
+        if (!state.isOwner) return;
+        adminBox.classList.toggle("hidden");
+        renderAdmin();
+      });
+      document.getElementById("btnCloseAdmin").addEventListener("click", function () {
+        adminBox.classList.add("hidden");
+      });
+
+      document.getElementById("btnPublish").addEventListener("click", function () {
+        var text = (document.getElementById("postText").value || "").trim();
+        var url = (document.getElementById("postUrl").value || "").trim();
+        var type = document.getElementById("postType").value;
+        if (!text && !url) return;
+        state.posts.unshift({
+          id: Date.now(),
+          author: state.email.split("@")[0] || "عضو",
+          type: type,
+          text: text,
+          url: url,
+          pinned: false,
+          likes: 0
+        });
+        document.getElementById("postText").value = "";
+        document.getElementById("postUrl").value = "";
+        save();
+        render();
+      });
+
+      document.getElementById("btnResetPosts").addEventListener("click", function () {
+        if (!state.isOwner) return;
+        state.posts = [{ id: 1, author: "الإدارة", type: "مقولة", text: "الثبات في وقت الضغط هو اللي بيصنع الفرق.", url: "", pinned: true, likes: 1 }];
+        save(); render();
+      });
+      document.getElementById("btnClearPosts").addEventListener("click", function () {
+        if (!state.isOwner) return;
+        state.posts = [];
+        save(); render();
+      });
+      document.getElementById("btnWipeAll").addEventListener("click", function () {
+        if (!state.isOwner) return;
+        state.posts = []; state.banned = [];
+        save(); render();
+      });
+      document.getElementById("btnBan").addEventListener("click", function () {
+        if (!state.isOwner) return;
+        var b = (document.getElementById("banInput").value || "").trim().toLowerCase();
+        if (!b || b === OWNER) return;
+        if (state.banned.indexOf(b) === -1) state.banned.push(b);
+        document.getElementById("banInput").value = "";
+        save(); renderAdmin();
+      });
+
+      function renderAdmin() {
+        if (!state.isOwner) return;
+        document.getElementById("stats").textContent =
+          "المنشورات: " + state.posts.length + " • المحظورون: " + state.banned.length;
+        document.getElementById("banList").innerHTML = state.banned.map(function (b) {
+          return '<div class="list-item"><span>' + esc(b) + '</span><button class="sec sm" data-unban="' + esc(b) + '">فك</button></div>';
+        }).join("") || '<div style="font-size:12px;color:var(--muted)">لا يوجد محظورون</div>';
+
+        document.querySelectorAll("[data-unban]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var target = btn.getAttribute("data-unban");
+            state.banned = state.banned.filter(function (x) { return x !== target; });
+            save(); renderAdmin();
+          });
+        });
+      }
+
+      function render() {
+        renderAdmin();
+        var sorted = state.posts.slice().sort(function (a, b) {
+          return (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || b.id - a.id;
+        });
+
+        document.getElementById("feed").innerHTML = sorted.map(function (p) {
+          var media = "";
+          if (p.url) {
+            if (p.type === "فيديو" || /\.(mp4|webm|mov)(\?.*)?$/i.test(p.url)) {
+              media = '<video src="' + esc(p.url) + '" controls playsinline></video>';
+            } else {
+              media = '<img src="' + esc(p.url) + '" alt="ميديا" />';
+            }
+          }
+          var body = p.text
+            ? (p.type === "مقولة" ? '<div class="quote">“' + esc(p.text) + '”</div>' : '<div style="margin:6px 0">' + esc(p.text) + '</div>')
+            : "";
+          var ctrl = "";
+          if (state.isOwner) {
+            ctrl = '<button class="sec sm" data-pin="' + p.id + '">' + (p.pinned ? "إلغاء التثبيت" : "تثبيت") + '</button>' +
+                   '<button class="sm" data-del="' + p.id + '">حذف</button>';
+          }
+          return '<div class="box post">' +
+            '<div class="row"><div><strong>' + esc(p.author) + '</strong> <span class="badge">' + esc(p.type) + '</span>' + (p.pinned ? ' <span class="badge">مثبّت</span>' : '') + '</div>' +
+            '<div style="display:flex;gap:6px">' + ctrl + '</div></div>' +
+            body + media +
+            '<button class="sec sm" style="margin-top:8px" data-like="' + p.id + '">إعجاب (' + p.likes + ')</button>' +
+          '</div>';
+        }).join("") || '<div class="box sub">لا توجد منشورات</div>';
+
+        document.querySelectorAll("[data-like]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var id = +btn.getAttribute("data-like");
+            var p = state.posts.find(function (x) { return x.id === id; });
+            if (p) { p.likes += 1; save(); render(); }
+          });
+        });
+        document.querySelectorAll("[data-pin]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var id = +btn.getAttribute("data-pin");
+            var p = state.posts.find(function (x) { return x.id === id; });
+            if (p) { p.pinned = !p.pinned; save(); render(); }
+          });
+        });
+        document.querySelectorAll("[data-del]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var id = +btn.getAttribute("data-del");
+            state.posts = state.posts.filter(function (x) { return x.id !== id; });
+            save(); render();
+          });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

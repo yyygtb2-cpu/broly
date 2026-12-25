@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.raymon.brolydirect",
+      "sha256_cert_fingerprints": [
+        "03:BA:6D:FE:F4:09:A9:F6:44:5C:C5:35:24:EF:B8:00:95:87:01:69:3A:BF:14:27:7C:19:1E:8D:8F:94:1D:2A"
+      ]
+    }
+  }
+]

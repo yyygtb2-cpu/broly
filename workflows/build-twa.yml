@@ -1,0 +1,71 @@
+name: Build Broly TWA
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Install Bubblewrap
+        run: npm install -g @bubblewrap/cli
+
+      - name: Create twa-manifest.json
+        run: |
+          cat << 'EOF' > twa-manifest.json
+          {
+            "packageId": "com.raymon.brolydirect",
+            "host": "yyygtb2-cpu.github.io",
+            "name": "برولي ديركت",
+            "launcherName": "Broly Direct",
+            "display": "standalone",
+            "startUrl": "/broly/",
+            "iconUrl": "https://yyygtb2-cpu.github.io/broly/icon-512.png",
+            "maskableIconUrl": "https://yyygtb2-cpu.github.io/broly/icon-512.png",
+            "signingKey": {
+              "path": "./android.keystore",
+              "alias": "broly"
+            },
+            "appVersionCode": 1,
+            "appVersionName": "1.0.0",
+            "enableNotifications": false,
+            "shortcuts": [],
+            "generatorApp": "bubblewrap-cli",
+            "webManifestUrl": "https://yyygtb2-cpu.github.io/broly/manifest.json",
+            "fallbackType": "customtabs",
+            "orientation": "default",
+            "enableSiteSettingsShortcut": true
+          }
+          EOF
+
+      - name: Generate keystore
+        run: |
+          keytool -genkeypair -v -keystore android.keystore -alias broly \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass broly12345 -keypass broly12345 \
+            -dname "CN=Broly, OU=App, O=Raymon, L=Cairo, S=Cairo, C=EG"
+
+      - name: Build APK/AAB
+        run: |
+          yes | bubblewrap update --manifest=./twa-manifest.json || true
+          bubblewrap build
+
+      - name: Upload APK/AAB
+        uses: actions/upload-artifact@v4
+        with:
+          name: broly-twa-build
+          path: |
+            app-release-signed.aab
+            app-release-signed.apk
+            

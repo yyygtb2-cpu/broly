@@ -1,0 +1,45 @@
+name: Build Broly TWA
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Install Bubblewrap
+        run: npm install -g @bubblewrap/cli
+
+      - name: Create twa-manifest.json
+        run: |
+          cat << 'EOF' > twa-manifest.json
+          {
+            "packageId": "com.raymon.brolydirect",
+            "host": "yyygtb2-cpu.github.io",
+            "name": "برولي ديركت",
+            "launcherName": "Broly Direct",
+            "display": "standalone",
+            "startUrl": "/broly/",
+            "iconUrl": "https://yyygtb2-cpu.github.io/broly/icon-512.png",
+            "maskableIconUrl": "https://yyygtb2-cpu.github.io/broly/icon-512.png",
+            "signingKey": {
+              "path": "./android.keystore",
+              "alias": "broly"
+            },
+            "appVersionCode": 1,
+            "appVersionName": "1.0.0",
+            "enableNotifications": false,
+            "shortcuts": [],
+            "generatorApp": "bubblewrap-
+          
